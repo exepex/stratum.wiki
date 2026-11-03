@@ -35,6 +35,7 @@
 - [WebFlux: `stratum-starter-webflux`](stratum-starter-webflux)
 - [Logging: `stratum-starter-logging`](stratum-starter-logging)
 - [Logging: workflows](Modules-logging-workflows)
+- [Logging: rate limits and sampling](Modules-logging-volume)
 - [Observability: `stratum-starter-observability`](stratum-starter-observability)
 - [Observability: messages](Modules-observability-messages)
 - [Security: `stratum-starter-security`](Modules-security)

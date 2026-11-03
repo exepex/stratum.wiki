@@ -58,6 +58,7 @@ Each module page follows the same layout so you always know where to look:
 | WebFlux (error responses for reactive services) | [stratum-starter-webflux/README.md](stratum-starter-webflux) |
 | Logging | [stratum-starter-logging/README.md](stratum-starter-logging) |
 | Logging workflows (named business work in logs, metrics and traces) | [logging-workflows.md](Modules-logging-workflows) |
+| Logging rate limits and sampling (each logger's lines per second, kept DEBUG and INFO lines) | [logging-volume.md](Modules-logging-volume) |
 | Observability (metrics, tracing, health) | [stratum-starter-observability/README.md](stratum-starter-observability) |
 | Observability of Kafka, RabbitMQ and JMS messages | [observability-messages.md](Modules-observability-messages) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
