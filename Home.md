@@ -64,7 +64,7 @@ Each module page follows the same layout so you always know where to look:
 | OAuth2 client (service-to-service tokens) | [oauth2-client.md](Modules-oauth2-client) |
 | HTTP client | [http-client.md](Modules-http-client) |
 | Resilience | [resilience.md](Modules-resilience) |
-| Data (JPA, connection pool, migrations) | [data-jpa.md](Modules-data-jpa) |
+| Data (JPA, connection pool, transactions) | [data-jpa.md](Modules-data-jpa) |
 | Cache | [cache.md](Modules-cache) |
 | Kafka | [kafka.md](Modules-kafka) |
 | Cloud connectors | [cloud.md](Modules-cloud) |
