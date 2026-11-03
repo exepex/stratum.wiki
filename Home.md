@@ -1,27 +1,120 @@
-# Stratum wiki
+<!-- generated from docs/README.md -->
+# Stratum documentation
 
-Stratum is an SDK on Spring Boot 4.1 and Java 25 that gives microservices ready-made logging,
-observability, web, security and more. What it is, how to use it, and every module's settings are in
-the repository: [README](https://github.com/exepex/stratum#readme) ·
-[Documentation](https://github.com/exepex/stratum/tree/main/docs).
+Welcome. This is the home of the Stratum documentation. The [project README](https://github.com/exepex/stratum/blob/main/README.md) gives the
+overview; these pages give the detail: how to set Stratum up, how to configure each part of it, and
+how to use it day to day. The same pages are copied into the
+[Stratum wiki](https://github.com/exepex/stratum/wiki), which also holds the audit reports. Edit
+them in the repository's `docs/` folder, not in the wiki
+([how the copy works](Contributing#the-wiki)).
 
-## What this wiki holds
+> [!NOTE]
+> Stratum is in the design stage. Each module page's status line says whether it describes built or
+> **planned** behaviour; planned behaviour is the design target and may change before the first
+> release. The `groupId` is
+> `com.exepex.stratum`; `0.1.0-SNAPSHOT` is a placeholder for the first released version.
 
-The design discussions and decisions from module reviews: what was found, the options, and what the
-owner decided and why.
+## Where to start
 
-- **Not here:** accepted architecture decisions (ADRs) and agent rules. They live in the repository,
-  change only through reviewed pull requests, and are versioned with the code:
-  [ADRs](https://github.com/exepex/stratum/tree/main/docs/adr) ·
-  [Agent rules](https://github.com/exepex/stratum/blob/main/AGENTS.md).
-- **Not here:** open work. It is tracked as [GitHub issues](https://github.com/exepex/stratum/issues).
+| If you are... | Read, in this order |
+| --- | --- |
+| New to Spring Boot or to microservices | [Core concepts](Getting-started-concepts) → [Quick start](Getting-started-quick-start) → [Configuration basics](Configuration-basics) |
+| An experienced Spring developer | [Quick start](Getting-started-quick-start) → [Overriding defaults](Configuration-overriding-defaults) → the module pages you need |
+| Moving an existing service to Stratum | [Installation](Getting-started-installation) → [Migrating a service](Guides-migrating-a-service) |
+| Already using your company's framework | [Installation](Getting-started-installation) → [Using Stratum with a company framework](Guides-company-framework) |
+| Looking up one property | [Configuration reference](Configuration-reference) |
 
-## Module reviews
+## Getting started
 
-| Module | Status | Decisions |
-| --- | --- | --- |
-| Core | Done | Merged PRs #80 to #106 |
-| Logging starter | Decided, being built | Logging starter review (page to follow) |
-| Web (MVC and WebFlux) | Next | — |
-| Observability | Planned | — |
-| Test support | Planned | — |
+| Page | What it covers |
+| --- | --- |
+| [Core concepts](Getting-started-concepts) | Starters, beans, auto-configuration, properties and profiles, explained from the beginning, plus a glossary. |
+| [Installation](Getting-started-installation) | Adding Stratum to a service: parent POM or BOM, choosing starters, checking that it works. |
+| [Quick start](Getting-started-quick-start) | Build a small but complete service step by step: REST API, logs, tracing, a downstream call, tests. |
+
+## Configuration
+
+| Page | What it covers |
+| --- | --- |
+| [Configuration basics](Configuration-basics) | YAML and properties side by side, property names, types (durations, sizes, lists, maps), environment variables, validation, IDE completion. |
+| [Profiles and environments](Configuration-profiles-and-environments) | Per-environment settings, which source wins, keeping secrets out of files. |
+| [Overriding defaults](Configuration-overriding-defaults) | Changing values, customizers, replacing beans, switching modules off. |
+| [Configuration reference](Configuration-reference) | Every `stratum.*` prefix with a link to its full property table. |
+
+## Modules
+
+Each module page follows the same layout so you always know where to look:
+**what it does → add it → what you get → properties → examples → customize → switch off → troubleshoot.**
+
+| Module | Page |
+| --- | --- |
+| Parent POM and BOM | [parent-and-bom.md](Modules-parent-and-bom) |
+| Bundle starters (one dependency per kind of application) | [bundles.md](Modules-bundles) |
+| Web, for Spring MVC and WebFlux (errors, request logs, correlation IDs, timeouts, body limits) | [web.md](Modules-web) |
+| Web backward-compatible mode, which keeps existing consumers' error bodies | [web-compatible-mode.md](Modules-web-compatible-mode) |
+| Web response timeouts, for Spring MVC and WebFlux | [web-timeouts.md](Modules-web-timeouts) |
+| Web request body size limit, for Spring MVC and WebFlux | [web-body-limit.md](Modules-web-body-limit) |
+| Web MVC (error responses for Spring MVC services) | [stratum-starter-webmvc/README.md](stratum-starter-webmvc) |
+| WebFlux (error responses for reactive services) | [stratum-starter-webflux/README.md](stratum-starter-webflux) |
+| Logging | [stratum-starter-logging/README.md](stratum-starter-logging) |
+| Logging workflows (named business work in logs, metrics and traces) | [logging-workflows.md](Modules-logging-workflows) |
+| Observability (metrics, tracing, health) | [stratum-starter-observability/README.md](stratum-starter-observability) |
+| Observability of Kafka, RabbitMQ and JMS messages | [observability-messages.md](Modules-observability-messages) |
+| Security (resource server, JWT) | [security.md](Modules-security) |
+| OAuth2 client (service-to-service tokens) | [oauth2-client.md](Modules-oauth2-client) |
+| HTTP client | [http-client.md](Modules-http-client) |
+| Resilience | [resilience.md](Modules-resilience) |
+| Data (JPA, connection pool, migrations) | [data-jpa.md](Modules-data-jpa) |
+| Cache | [cache.md](Modules-cache) |
+| Kafka | [kafka.md](Modules-kafka) |
+| Cloud connectors | [cloud.md](Modules-cloud) |
+| Testing (`stratum-test`) | [test.md](Modules-test) |
+
+## Guides
+
+| Page | What it covers |
+| --- | --- |
+| [Migrating a service](Guides-migrating-a-service) | Moving an existing Spring Boot service onto Stratum, one concern at a time. |
+| [Versioning and upgrades](Guides-upgrading) | How Stratum versions work, what an upgrade involves, the compatibility table. |
+| [Using Stratum with a company framework](Guides-company-framework) | Keeping your company's parent and framework, which bean wins, turning off overlapping modules, forking Stratum under the company parent. |
+| [Log fields across threads](Guides-context-across-threads) | Which log fields follow a request to `@Async` methods, executors, event listeners, Reactor and virtual threads, and what your own threads need. |
+| [Linking work that runs later](Guides-linking-later-work) | When a job's trace and correlation ID should link to the API request that caused it, and how to link work a request saves for later. |
+| [Architecture](Guides-architecture) | How Stratum is built inside: repository layout, how defaults are applied, module rules. |
+| [Error and warning codes](Guides-error-codes) | What Stratum's codes look like, the internal and external error objects, using codes in your service, and every code with its fix. |
+| [Troubleshooting](Guides-troubleshooting) | Finding out what Stratum configured, and fixes for common problems. |
+| [FAQ](Guides-faq) | Short answers to common questions. |
+
+## Architecture decisions
+
+| Record | What it decides |
+| --- | --- |
+| [ADR 0001: Stratum next to a company framework](ADR-0001-coexistence-with-company-frameworks) | The parent sets the Spring Boot version, a company's bean wins over Stratum's, and a fork under the company parent is supported but not recommended. |
+| [ADR 0002: No startup check of the Spring Boot version](ADR-0002-no-startup-version-check) | Replaces the startup version check of ADR 0001: the parent POM alone decides the Spring Boot version. |
+| [ADR 0003: Bundle starters and module switches](ADR-0003-bundle-starters-and-module-switches) | One bundle starter per kind of application instead of parents, and every module off until `stratum.<module>.enabled=true`. Replaced in part by ADR 0010. |
+| [ADR 0004: Weekly dependency updates with Dependabot](ADR-0004-dependency-updates) | Dependabot opens grouped upgrade pull requests every week, Spring upgrades together, each one runs the full build and the owner merges it. |
+| [ADR 0005: Every version in the root POM](ADR-0005-versions-in-the-root-pom) | Replaces two parts of ADR 0004: the root `pom.xml` inherits Spring Boot's parent and sets every version Stratum chooses, so no version is copied by hand. |
+| [ADR 0006: Separate starters for Spring MVC and WebFlux](ADR-0006-separate-mvc-and-webflux-starters) | `stratum-starter-webmvc` and `stratum-starter-webflux` share one library and one set of `stratum.web.*` keys, and a new reactive microservice bundle brings WebFlux. |
+| [ADR 0007: Warn when Spring Boot is outside the supported line](ADR-0007-spring-boot-version-warning) | Amends ADR 0002: Stratum logs one `SX-CORE-1005` warning at startup for an unsupported Spring Boot version, and never stops the service. |
+| [ADR 0008: One error format, with a backward-compatible mode on by default](ADR-0008-error-format-and-backward-compatible-mode) | RFC 9457 Problem Details is the standard; `stratum.web.backward-compatible` is `true` by default so running services keep their consumers' error bodies and get no new limits, and the mode is permanent and frozen. Replaced in part by ADR 0010: the switch is now `stratum.backward-compatible`, `false` by default. |
+| [ADR 0009: Mark internal types with `@StratumInternal`, and keep packages free of cycles](ADR-0009-public-api-and-no-package-cycles) | Every public type a service must not use carries `@StratumInternal`, a type without it is API, an API type exposes only API types, no class moves, and no package ever depends on another in a cycle. |
+| [ADR 0010: Modules on when present, and one compatibility switch](ADR-0010-modules-on-when-present-and-one-compatibility-switch) | Replaces parts of ADR 0003, 0006 and 0008, and brings back a step of ADR 0001: every module is on when its starter is on the classpath, a service turns one off with `stratum.<module>.enabled=false`, and one `stratum.backward-compatible` switch in `stratum-core`, `false` by default, protects only external contracts. Both decisions are built: decision 1 in item 2a, decision 2 in item 2b. |
+
+## Contributing
+
+| Page | What it covers |
+| --- | --- |
+| [Contributing guide](Contributing) | How to propose a change, when a new starter makes sense, the checklist every starter must meet. |
+
+## Conventions used in these pages
+
+- **Planned** marks behaviour that is designed but not built yet.
+- Every configuration example is shown in **YAML** (`application.yml`) and **properties**
+  (`application.properties`). Use whichever your service uses; they are equivalent.
+- Every setting can also be set in Java code, through the module's customizer or builder, for services whose
+  configuration files would grow too large. **Planned:** each module page will show this once the module's Java
+  API is designed.
+- Durations are written like `5s`, `200ms` or `10m`. Sizes are written like `10MB`.
+- `<name>` in a property key means "a name you choose", for example the name of a downstream service.
+
+---
+_Copied from [docs/README.md](https://github.com/exepex/stratum/blob/main/docs/README.md); edit it there, not in the wiki._

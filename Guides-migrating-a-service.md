@@ -1,0 +1,127 @@
+<!-- generated from docs/guides/migrating-a-service.md -->
+# Migrating a service to Stratum
+
+**Status: Planned.** How to move an existing Spring Boot service onto Stratum in small, safe steps,
+deleting your own configuration code as you go.
+
+[← Documentation home](Home)
+
+## Before you start
+
+- The service must run on **Spring Boot 4.x and Java 25**, or be upgraded first. Moving from Spring
+  Boot 3 to 4 is a separate step with its own guide from the Spring team; do it before adopting
+  Stratum, not at the same time.
+- Make sure the service has tests that cover its API. They are your safety net.
+
+## The approach: one concern at a time
+
+Each step below adds one starter, deletes the code it replaces, and is deployed on its own. If a step
+causes trouble, you know exactly which one.
+
+```mermaid
+flowchart LR
+    A[1. Parent or BOM] --> B[2. Logging] --> C[3. Observability] --> D[4. Web]
+    D --> E[5. Security] --> F[6. HTTP clients] --> G[7. Data, cache, Kafka] --> H[8. Tests]
+```
+
+## Step 1: versions
+
+Replace your parent with `stratum-parent`, or import `stratum-bom` (see
+[Installation](Getting-started-installation)). If your parent is your company's framework,
+keep it and follow [Using Stratum with a company framework](Guides-company-framework). Then **remove every `<version>`** from
+dependencies the BOM manages. Run `mvn dependency:tree` before and after, and compare.
+
+## Step 2: logging
+
+Add `stratum-starter-logging`. Remove:
+
+- your `logback-spring.xml`, `logback.xml` or `logging.config`: with the logging module on, Stratum refuses them;
+- custom JSON encoders and MDC filters for trace IDs.
+
+Check: log lines are JSON with `service.name`. After step 3, lines written inside a traced operation
+also carry `traceId`, `spanId` and `correlationId`.
+
+## Step 3: observability
+
+Add `stratum-starter-observability`. Remove:
+
+- `management.*` exposure and probe settings that match Stratum's defaults;
+- Micrometer and OpenTelemetry dependencies you added by hand;
+- `MeterRegistryCustomizer` beans that only add the `application` tag.
+
+Check: metrics and traces reach your OpenTelemetry Collector and its backends. Dashboards that used old
+metric names or tags may need updating.
+
+## Step 4: web
+
+Add `stratum-starter-webmvc`, or `stratum-starter-webflux` for a reactive service. Remove:
+
+- a global `@RestControllerAdvice` that only formats errors (keep handlers for your business
+  exceptions, or turn those exceptions into `ErrorResponseException`);
+- correlation ID filters.
+
+Set `stratum.backward-compatible=true` in the release that adds the starter, because it is `false`
+by default. Check: your existing consumers still get the error bodies they got before. In this mode,
+errors that Spring answers keep Spring Boot's body, and a consumer gets Problem Details only when it
+sends `Accept: application/problem+json`.
+Your own `StratumException` errors, timeouts and bodies over the limit always get Problem Details,
+and so does an existing exception you mark with `FailureWithErrorCode`. Map its code to the status
+it has today and tell its consumers before you mark it; see
+[Marking an existing exception](Modules-web-compatible-mode#marking-an-existing-exception).
+Once every consumer reads Problem Details, which the counter
+`stratum.web.requests.without.standard.errors` shows by staying at 0, set
+`stratum.backward-compatible=false`; see
+[Backward-compatible mode](Modules-web-compatible-mode), which also leaves the time and
+body size limits off until you set them. The mode protects only what consumers see: logs, spans and
+redaction follow Stratum in both modes.
+
+## Step 5: security
+
+Add `stratum-starter-security`, set `stratum.security.resource-server.*`, then remove your
+`SecurityFilterChain`, `JwtDecoder` and authority converter beans. Move special rules into a
+`StratumSecurityCustomizer` (see [Security](Modules-security#customize)).
+
+Check: your security tests pass, and health probes still answer without a token.
+
+## Step 6: HTTP clients
+
+Add `stratum-starter-http-client` (and `stratum-starter-oauth2-client`, `stratum-starter-resilience`
+if you need them). For each downstream service:
+
+1. Turn the hand-written client class into an interface with `@GetExchange`, `@PostExchange`, ...
+2. Register it with `@ImportHttpServices(group = "<name>", ...)`.
+3. Move its URL and timeouts to `stratum.http-client.clients.<name>.*`.
+4. Delete the old `RestTemplate` or `RestClient` bean and its interceptors.
+
+Check: calls carry `traceparent` and `X-Correlation-Id`; timeouts are what you expect.
+
+## Step 7: data, cache, Kafka
+
+Add the matching starters. Compare your current `spring.datasource.hikari.*`, `spring.jpa.*` and
+`spring.kafka.*` settings with Stratum's defaults (listed on each module page) and delete those that
+match. Keep any value that is deliberately different, and write down why in a comment.
+
+> [!WARNING]
+> `stratum-starter-data-jpa` sets `spring.jpa.open-in-view=false`. Code that loads lazy relations
+> after the service method has returned will now fail with `LazyInitializationException`. Run your
+> integration tests before deploying this step.
+
+## Step 8: tests
+
+Replace your own Testcontainers setup and JWT helpers with `stratum-test`. Rename integration
+tests to `*IntegrationTest.java` so they run in `mvn verify`.
+
+## What a migrated service usually removes
+
+| Removed | Replaced by |
+| --- | --- |
+| Logback XML, encoders, MDC filters | `stratum-starter-logging` |
+| Error advice, correlation filter | `stratum-starter-webmvc` or `stratum-starter-webflux` |
+| `SecurityFilterChain`, `JwtDecoder`, converters | `stratum-starter-security` |
+| `RestTemplate` beans, interceptors, timeout config | `stratum-starter-http-client` |
+| Retry loops, circuit breaker config | `stratum-starter-resilience` |
+| Test containers and JWT helpers | `stratum-test` |
+| Dozens of `<version>` tags | `stratum-parent` or `stratum-bom` |
+
+---
+_Copied from [docs/guides/migrating-a-service.md](https://github.com/exepex/stratum/blob/main/docs/guides/migrating-a-service.md); edit it there, not in the wiki._

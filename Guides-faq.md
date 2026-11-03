@@ -1,0 +1,83 @@
+<!-- generated from docs/guides/faq.md -->
+# Frequently asked questions
+
+[← Documentation home](Home)
+
+## General
+
+**Is Stratum a replacement for Spring Boot?**
+No. Stratum is built on Spring Boot and configures it. Your service is still a Spring Boot
+application, and every Spring Boot guide still applies.
+
+**Why "SDK" and not "framework"?**
+You build your services *with* it, the way you build with any SDK: it gives you ready-made parts
+and a standard way to use them. It adds no new programming model on top of Spring.
+
+**Do I have to use every starter?**
+No. Add only what your service needs. A starter you do not add costs nothing.
+
+**Is Stratum ready to use?**
+Not yet. It is in the design stage; the documentation describes the planned behaviour.
+
+## Configuration
+
+**Should I use `application.yml` or `application.properties`?**
+Either. Stratum supports both equally, and every example in these docs shows both. Pick one per
+service. See [Configuration basics](Configuration-basics).
+
+**Can I still use Spring Boot properties such as `server.port` or `logging.level.*`?**
+Yes. Stratum's defaults for Spring Boot properties have the lowest priority, so your values always
+win. The one exception: the logging starter's format keys accept only
+[Stratum's formats](stratum-starter-logging#what-is-masked).
+
+**How do I see every property and its default?**
+In the [Configuration reference](Configuration-reference), or through your IDE's completion in
+the configuration file.
+
+**Where do I put passwords and client secrets?**
+Never in a file in Git. Use `${PLACEHOLDER}` in the file and provide the value from the environment
+or a secret store. See [Keeping secrets safe](Configuration-profiles-and-environments#keeping-secrets-safe).
+
+## Customization
+
+**Stratum's default does not suit my service. What do I do?**
+Change the property first. If that is not enough, use a customizer, then replace the bean. See
+[Overriding defaults](Configuration-overriding-defaults). If many services need the same
+change, ask for the default to change in Stratum.
+
+**Can I use a library Stratum does not include?**
+Yes. Add it with a version as usual. If several services need it, propose adding it to the BOM.
+
+**Our company has its own framework on Spring Boot. Can we still use Stratum?**
+Yes. Keep the company parent and import the Stratum BOM. The company's beans win over Stratum's, and
+you can turn off any Stratum module that overlaps. See
+[Using Stratum with a company framework](Guides-company-framework).
+
+**Can I use WebFlux (reactive) instead of Spring MVC?**
+Yes. Add `stratum-starter-webflux` in place of `stratum-starter-webmvc`, or use the
+`stratum-starter-reactive-microservice` bundle. Both web starters read the same `stratum.web.*`
+settings and send the same error body, and logs, traces and correlation IDs work the same in
+reactive code. See [Web](Modules-web).
+
+## Versions
+
+**Which Spring Boot version does Stratum use?**
+Stratum 0.1 targets Spring Boot 4.1.2 and Java 25. See
+[Versioning and upgrades](Guides-upgrading#compatibility).
+
+**Can I use a newer Spring Boot than Stratum's?**
+A newer patch release in the supported line, yes. A newer minor or major release, no: it is not
+tested with Stratum and can fail at startup or at run time. Wait for the Stratum release that moves
+to it. See
+[Compatibility](Guides-upgrading#compatibility).
+
+## Testing
+
+**Do I need Docker?**
+Only for integration tests (`*IntegrationTest.java`). Unit and slice tests (`mvn test`) run without it.
+
+**Do I need a real identity provider in tests?**
+No. `stratumJwt(...)` creates test tokens. See [Testing secured endpoints](Modules-test#testing-secured-endpoints).
+
+---
+_Copied from [docs/guides/faq.md](https://github.com/exepex/stratum/blob/main/docs/guides/faq.md); edit it there, not in the wiki._
