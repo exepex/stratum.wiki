@@ -1,7 +1,8 @@
 <!-- generated from docs/configuration/reference.md -->
 # Configuration reference
 
-**Status: Built** for the web, logging and observability modules; the others are planned. This page
+**Status: Built** for the logging, observability, webmvc, webflux, data-jpa and cache modules; the others
+are planned. This page
 is the map of Stratum's settings: the keys that every module shares, which belong to no module, and
 a link to each module's own table. Each module's table is the one list of its keys, `stratum.*` and
 the Spring Boot keys it gives a default, with Stratum's default and Spring Boot's side by side. This
@@ -101,7 +102,7 @@ Each module's full table, with every key it reads or gives a default:
 | `stratum.http-client.*` | `stratum-starter-http-client` | [HTTP client → Properties](Modules-http-client#properties) | `clients.<name>.base-url` |
 | `stratum.resilience.*` | `stratum-starter-resilience` | [Resilience → Properties](Modules-resilience#properties) | none |
 | `stratum.data.*` | `stratum-starter-data-jpa` | [Data → Properties](Modules-data-jpa#properties) | `spring.datasource.url`, `username`, `password` |
-| `stratum.cache.*` | `stratum-starter-cache` | [Cache → Properties](Modules-cache#properties) | `spring.data.redis.*` when `type=redis` |
+| `stratum.cache.*` | `stratum-starter-cache` | [Cache → Properties](Modules-cache#properties) | `spring.application.name` with Spring Data Redis, unless you set `spring.cache.redis.key-prefix`; `spring.data.redis.*` to reach your Redis (with `spring-boot-starter-data-redis`) |
 | `stratum.kafka.*` | `stratum-starter-kafka` | [Kafka → Properties](Modules-kafka#properties) | `spring.kafka.bootstrap-servers` |
 | `stratum.cloud.*` | `stratum-starter-cloud-*` | [Cloud → Properties](Modules-cloud#properties-draft) | depends on provider |
 | `stratum.test.*` | `stratum-test` | [Testing → Properties](Modules-test#properties) | none |
@@ -123,7 +124,7 @@ switches, such as `stratum.web.request-log.enabled`, apply only while the module
 | `stratum.http-client.enabled` | Stratum's HTTP client setup |
 | `stratum.resilience.enabled` | All resilience policies |
 | `stratum.data.enabled` | Stratum's data defaults |
-| `stratum.cache.enabled` | Caching |
+| `stratum.cache.enabled` | Stratum's `@EnableCaching` and its cache and Redis defaults (TTL, prefix, statistics, timeouts, SCAN); a service's own `@EnableCaching` keeps caching on |
 | `stratum.kafka.enabled` | Stratum's Kafka defaults |
 | `stratum.cloud.enabled` | Cloud connectors |
 
@@ -134,8 +135,9 @@ with the lowest priority, so any value you set wins; the logging starter's forma
 [Stratum's formats](stratum-starter-logging#what-is-masked). Each module's table lists
 the Spring Boot keys it sets, with both defaults:
 [Web](Modules-web#properties),
-[Logging](stratum-starter-logging#properties) and
-[Observability](stratum-starter-observability#properties). The planned
+[Logging](stratum-starter-logging#properties),
+[Observability](stratum-starter-observability#properties),
+[Data](Modules-data-jpa#properties) and [Cache](Modules-cache#properties). The planned
 modules' pages list theirs.
 
 ## A complete example
