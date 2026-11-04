@@ -225,7 +225,7 @@ baggage are then ignored, and the ID is always the trace ID. The ID never identi
 identity comes only from a verified token.
 
 The correlation ID needs tracing, which the
-[observability starter](stratum-starter-observability#correlation-id)
+[observability starter](Modules-observability-traces#correlation-id)
 brings. Without that starter, requests get no correlation ID.
 
 ## Request log

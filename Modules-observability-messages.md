@@ -7,7 +7,7 @@ With the module on, sending and handling a message are observed like an HTTP cal
 
 - **Traces.** The sender adds the W3C `traceparent` and `baggage` headers to the message. The
   consumer reads them, so its span is part of the sender's trace, and its log lines carry the
-  sender's trace ID and [correlation ID](stratum-starter-observability#correlation-id).
+  sender's trace ID and [correlation ID](Modules-observability-traces#correlation-id).
 - **Timings.** Each send and each handled message is timed, as a [histogram](stratum-starter-observability#timings) like every
   other timing.
 - **Errors.** A Kafka or RabbitMQ listener that throws records its timing with the `error` tag set

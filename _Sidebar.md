@@ -38,6 +38,7 @@
 - [Logging: rate limits and sampling](Modules-logging-volume)
 - [Observability: `stratum-starter-observability`](stratum-starter-observability)
 - [Observability: messages](Modules-observability-messages)
+- [Observability: traces](Modules-observability-traces)
 - [Security: `stratum-starter-security`](Modules-security)
 - [OAuth2 client: `stratum-starter-oauth2-client`](Modules-oauth2-client)
 - [HTTP client: `stratum-starter-http-client`](Modules-http-client)
