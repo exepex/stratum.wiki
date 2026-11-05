@@ -45,6 +45,7 @@
 - [Resilience: `stratum-starter-resilience`](Modules-resilience)
 - [Data: `stratum-starter-data-jpa`](Modules-data-jpa)
 - [Cache: `stratum-starter-cache`](Modules-cache)
+- [Cache: when Redis is down](Modules-cache-redis-down)
 - [Kafka: `stratum-starter-kafka`](Modules-kafka)
 - [Cloud connectors: `stratum-starter-cloud-*`](Modules-cloud)
 - [Testing: `stratum-test`](Modules-test)
