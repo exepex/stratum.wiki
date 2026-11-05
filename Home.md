@@ -69,6 +69,7 @@ Each module page follows the same layout so you always know where to look:
 | Data (JPA, connection pool, transactions) | [data-jpa.md](Modules-data-jpa) |
 | Cache | [cache.md](Modules-cache) |
 | Cache when Redis is down | [cache-redis-down.md](Modules-cache-redis-down) |
+| Cache stored values | [cache-values.md](Modules-cache-values) |
 | Kafka | [kafka.md](Modules-kafka) |
 | Cloud connectors | [cloud.md](Modules-cloud) |
 | Testing (`stratum-test`) | [test.md](Modules-test) |
