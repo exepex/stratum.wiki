@@ -61,7 +61,7 @@ Each module page follows the same layout so you always know where to look:
 | Logging rate limits and sampling (each logger's lines per second, kept DEBUG and INFO lines) | [logging-volume.md](Modules-logging-volume) |
 | Observability (metrics, tracing, health) | [stratum-starter-observability/README.md](stratum-starter-observability) |
 | Observability of Kafka, RabbitMQ and JMS messages | [observability-messages.md](Modules-observability-messages) |
-| Observability traces (correlation ID, baggage, URLs on spans, errors on spans, span size, dropped spans, sampling and tail sampling) | [observability-traces.md](Modules-observability-traces) |
+| Observability traces (correlation ID, baggage, URLs on spans, errors on spans, span size, dropped spans, health probes, sampling and tail sampling) | [observability-traces.md](Modules-observability-traces) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
 | OAuth2 client (service-to-service tokens) | [oauth2-client.md](Modules-oauth2-client) |
 | HTTP client | [http-client.md](Modules-http-client) |

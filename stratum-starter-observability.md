@@ -106,7 +106,7 @@ and installs the OpenTelemetry appender itself.
 | Errors on spans | A failed span keeps its `ERROR` status but carries no exception type, message or stack trace, which belong in the logs; metrics keep their `exception` tag ([traces](Modules-observability-traces#errors-on-spans)) |
 | URLs on spans | The full URL of each HTTP client call, query string included, is kept on its span up to 1,024 characters ([span size](Modules-observability-traces#span-size)); only the user info is removed. Metrics never carry the query ([traces](Modules-observability-traces#urls-on-spans-and-metrics)) |
 | Dropped spans | Spans lost because the export queue was full are counted in `stratum.observability.spans.dropped`, with the alert to set ([traces](Modules-observability-traces#dropped-spans)) |
-| Health | `/actuator/health`, with Spring Boot's Kubernetes `liveness` and `readiness` groups |
+| Health | `/actuator/health`, with Spring Boot's Kubernetes `liveness` and `readiness` groups; probes are timed but not traced ([traces](Modules-observability-traces#health-probes)) |
 | Safe exposure | Only `health` and `info` are reachable over HTTP |
 | Startup check | With the module on, startup stops if an export address is missing, in every profile ([below](#startup-check)) |
 | No Collector on your laptop | With an address on `localhost`, metrics and spans that cannot be sent are dropped without a failed-send log; a full span queue still logs a warning ([below](#running-without-a-collector)) |
@@ -268,6 +268,7 @@ value you set wins, from any file, the environment, the command line or Java def
 | `stratum.observability.tags.extra-forbidden` | list of strings | empty | no such key | More tag names the [tag guard](#tag-guard) refuses, added to the built-in ones. Case, `_`, `-` and `.` are ignored. A blank name stops startup with `SX-CORE-1003`. |
 | `stratum.observability.tags.allowed` | list of strings | empty | no such key | Tag names the [tag guard](#tag-guard) keeps even though they are refused by default, such as `customerId`. Compared like `extra-forbidden`. A blank name stops startup with `SX-CORE-1003`. |
 | `stratum.observability.baggage.allowed` | list of strings | `correlationId` | no such key | The [baggage](Modules-observability-traces#baggage) names read from callers and sent on calls and messages; every other entry is dropped. Spring Boot's `management.tracing.baggage.remote-fields` are always kept too. Names match exactly, case included. A list you set replaces the default, so keep `correlationId` in it. A blank name stops startup with `SX-CORE-1003`. |
+| `stratum.observability.tracing.health-probes` | boolean | `false` | no such key | Whether health probe requests, such as Kubernetes liveness and readiness checks, get spans. With `false`, probes keep their timers but make no spans ([traces](Modules-observability-traces#health-probes)). |
 | `management.otlp.metrics.export.enabled` | boolean | `false` while the module is off | `true` | Whether metrics are sent. |
 | `management.tracing.export.enabled` | boolean | `false` while the module is off | `true` | Whether spans are sent. |
 | `management.endpoints.web.exposure.include` | list of endpoint IDs | `health,info` | `health` | The actuator endpoints served over HTTP. Add other endpoints only behind authentication. |
@@ -398,7 +399,8 @@ public class OrdersObservabilitySettings implements ObservabilityPropertiesCusto
   @Override
   public ObservabilityProperties customize(ObservabilityProperties properties) {
     var tags = properties.tags().toBuilder().extraForbidden(List.of("tenantId")).build();
-    return properties.toBuilder().tags(tags).build();
+    var tracing = properties.tracing().toBuilder().healthProbes(true).build();
+    return properties.toBuilder().tags(tags).tracing(tracing).build();
   }
 }
 ```
