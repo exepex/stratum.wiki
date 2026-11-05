@@ -74,6 +74,7 @@ Each module page follows the same layout so you always know where to look:
 | Cache name on Redis spans | [cache-traces.md](Modules-cache-traces) |
 | Cache null results | [cache-null-results.md](Modules-cache-null-results) |
 | Cache in Caffeine | [cache-caffeine.md](Modules-cache-caffeine) |
+| Cache reactive and async methods | [cache-reactive.md](Modules-cache-reactive) |
 | Kafka | [kafka.md](Modules-kafka) |
 | Cloud connectors | [cloud.md](Modules-cloud) |
 | Testing (`stratum-test`) | [test.md](Modules-test) |
