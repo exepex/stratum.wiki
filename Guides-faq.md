@@ -77,7 +77,7 @@ to it. See
 Only for integration tests (`*IntegrationTest.java`). Unit and slice tests (`mvn test`) run without it.
 
 **Do I need a real identity provider in tests?**
-No. `stratumJwt(...)` creates test tokens. See [Testing secured endpoints](Modules-test#testing-secured-endpoints).
+No. Use Spring Security's own test support, such as `SecurityMockMvcRequestPostProcessors.jwt()`.
 
 ---
 _Copied from [docs/guides/faq.md](https://github.com/exepex/stratum/blob/main/docs/guides/faq.md); edit it there, not in the wiki._

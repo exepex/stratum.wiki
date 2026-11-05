@@ -105,7 +105,6 @@ Each module's full table, with every key it reads or gives a default:
 | `stratum.cache.*` | `stratum-starter-cache` | [Cache → Properties](Modules-cache#properties) | `spring.application.name` with Spring Data Redis, unless you set `spring.cache.redis.key-prefix`; `spring.data.redis.*` to reach your Redis (with `spring-boot-starter-data-redis`) |
 | `stratum.kafka.*` | `stratum-starter-kafka` | [Kafka → Properties](Modules-kafka#properties) | `spring.kafka.bootstrap-servers` |
 | `stratum.cloud.*` | `stratum-starter-cloud-*` | [Cloud → Properties](Modules-cloud#properties-draft) | depends on provider |
-| `stratum.test.*` | `stratum-test` | [Testing → Properties](Modules-test#properties) | none |
 
 ## On/off switches
 
