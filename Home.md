@@ -71,6 +71,7 @@ Each module page follows the same layout so you always know where to look:
 | Cache when Redis is down | [cache-redis-down.md](Modules-cache-redis-down) |
 | Cache stored values | [cache-values.md](Modules-cache-values) |
 | Cache time to live and timeout per cache | [cache-per-cache.md](Modules-cache-per-cache) |
+| Cache name on Redis spans | [cache-traces.md](Modules-cache-traces) |
 | Kafka | [kafka.md](Modules-kafka) |
 | Cloud connectors | [cloud.md](Modules-cloud) |
 | Testing (`stratum-test`) | [test.md](Modules-test) |
