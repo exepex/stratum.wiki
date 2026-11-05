@@ -49,6 +49,8 @@
 - [Cache: stored values](Modules-cache-values)
 - [Cache: time to live and timeout per cache](Modules-cache-per-cache)
 - [Cache: the cache name on Redis spans](Modules-cache-traces)
+- [Cache: null results](Modules-cache-null-results)
+- [Cache: Caffeine](Modules-cache-caffeine)
 - [Kafka: `stratum-starter-kafka`](Modules-kafka)
 - [Cloud connectors: `stratum-starter-cloud-*`](Modules-cloud)
 - [Testing: `stratum-test`](Modules-test)
