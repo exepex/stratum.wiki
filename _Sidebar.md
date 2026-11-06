@@ -37,6 +37,7 @@
 - [Logging: workflows](Modules-logging-workflows)
 - [Logging: rate limits and sampling](Modules-logging-volume)
 - [Observability: `stratum-starter-observability`](stratum-starter-observability)
+- [Observability: meter caps](Modules-observability-metrics)
 - [Observability: messages](Modules-observability-messages)
 - [Observability: traces](Modules-observability-traces)
 - [Security: `stratum-starter-security`](Modules-security)

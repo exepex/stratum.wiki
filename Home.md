@@ -60,6 +60,7 @@ Each module page follows the same layout so you always know where to look:
 | Logging workflows (named business work in logs, metrics and traces) | [logging-workflows.md](Modules-logging-workflows) |
 | Logging rate limits and sampling (each logger's lines per second, kept DEBUG and INFO lines) | [logging-volume.md](Modules-logging-volume) |
 | Observability (metrics, tracing, health) | [stratum-starter-observability/README.md](stratum-starter-observability) |
+| Observability meter caps (total meters, HTTP client hosts, the `uri` tag) | [observability-metrics.md](Modules-observability-metrics) |
 | Observability of Kafka, RabbitMQ and JMS messages | [observability-messages.md](Modules-observability-messages) |
 | Observability traces (correlation ID, baggage, URLs on spans, errors on spans, span size, dropped spans, health probes, sampling and tail sampling) | [observability-traces.md](Modules-observability-traces) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
