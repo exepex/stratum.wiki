@@ -63,6 +63,8 @@ Each module page follows the same layout so you always know where to look:
 | Observability meter caps (total meters, HTTP client hosts, the `uri` tag) | [observability-metrics.md](Modules-observability-metrics) |
 | Observability of Kafka, RabbitMQ and JMS messages | [observability-messages.md](Modules-observability-messages) |
 | Observability traces (correlation ID, baggage, URLs on spans, errors on spans, span size, dropped spans, health probes, sampling and tail sampling) | [observability-traces.md](Modules-observability-traces) |
+| Observing a service's stack: JWT access tokens, PostgreSQL, Redis, JMS, and counting active users | [observability-service-stack.md](Modules-observability-service-stack) |
+| Observability known gaps, and which backends (OTLP HTTP and gRPC, Prometheus, Zipkin) are tested | [observability-known-gaps.md](Modules-observability-known-gaps) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
 | OAuth2 client (service-to-service tokens) | [oauth2-client.md](Modules-oauth2-client) |
 | HTTP client | [http-client.md](Modules-http-client) |

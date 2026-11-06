@@ -40,6 +40,8 @@
 - [Observability: meter caps](Modules-observability-metrics)
 - [Observability: messages](Modules-observability-messages)
 - [Observability: traces](Modules-observability-traces)
+- [Observability: observing your service's stack](Modules-observability-service-stack)
+- [Observability: known gaps and backends](Modules-observability-known-gaps)
 - [Security: `stratum-starter-security`](Modules-security)
 - [OAuth2 client: `stratum-starter-oauth2-client`](Modules-oauth2-client)
 - [HTTP client: `stratum-starter-http-client`](Modules-http-client)
