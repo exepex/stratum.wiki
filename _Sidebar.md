@@ -70,6 +70,7 @@
 - [ADR 0008: One error format, with a backward-compatible mode on by default](ADR-0008-error-format-and-backward-compatible-mode)
 - [ADR 0009: Mark internal types with `@StratumInternal`, and keep packages free of cycles](ADR-0009-public-api-and-no-package-cycles)
 - [ADR 0010: Modules on when present, and one compatibility switch](ADR-0010-modules-on-when-present-and-one-compatibility-switch)
+- [ADR 0011: HTTP client starters on Spring HTTP interfaces, with one Stratum block per client](ADR-0011-http-client-starters)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)

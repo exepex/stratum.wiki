@@ -6,6 +6,10 @@ tracing, correlation IDs, tokens, logging and resilience set up for you.
 
 [← Documentation home](Home) · Property prefix: `stratum.http-client`
 
+> **The agreed design is [ADR 0011](ADR-0011-http-client-starters).** This page still shows an earlier plan
+> (`base-url`, `read-timeout`, `propagate-headers`, `log-bodies`, `resilience-policy`); it is rewritten when the
+> starter is built. Where the two differ, ADR 0011 is the design.
+
 ## What it does
 
 The most common production incident in microservices is a call that waits forever on a slow
@@ -91,7 +95,7 @@ Inject `InventoryClient` anywhere and call its methods like any Java object.
 | Tokens | Client credentials or token relay, per client (see [OAuth2 client](Modules-oauth2-client)) |
 | Error mapping | `4xx` and `5xx` answers become typed exceptions; timeouts and connection failures become `DownstreamUnavailableException`, which the web starter turns into `503`/`504` |
 | Logging | One `DEBUG` line per call (method, URL without query, status, duration); bodies never logged unless you ask |
-| Resilience | Retry and circuit breaker per client when `stratum-starter-resilience` is present |
+| Resilience | Retry and circuit breaker per client, built into this starter ([ADR 0011](ADR-0011-http-client-starters)) |
 | Connection pooling | Pooled, bounded connections per client |
 
 ### Errors your code can catch
