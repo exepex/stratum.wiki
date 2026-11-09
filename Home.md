@@ -67,7 +67,7 @@ Each module page follows the same layout so you always know where to look:
 | Observability known gaps, and which backends (OTLP HTTP and gRPC, Prometheus, Zipkin) are tested | [observability-known-gaps.md](Modules-observability-known-gaps) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
 | OAuth2 client (service-to-service tokens) | [oauth2-client.md](Modules-oauth2-client) |
-| HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md) |
+| HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md), [errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md) |
 | Resilience | [resilience.md](Modules-resilience) |
 | Data (JPA, connection pool, transactions) | [data-jpa.md](Modules-data-jpa) |
 | Cache | [cache.md](Modules-cache) |
