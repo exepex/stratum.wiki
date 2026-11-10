@@ -74,6 +74,7 @@
 - [ADR 0012: Changes to the HTTP client starters found while building them](ADR-0012-http-client-changes-found-while-building)
 - [ADR 0013: Retry and circuit breaker keys for the HTTP client starters](ADR-0013-http-client-retry-and-circuit-breaker-keys)
 - [ADR 0014: A client's RestClient and RestTemplate are beans that retry and guard their calls](ADR-0014-http-client-beans-that-retry)
+- [ADR 0015: A limit on the request body an HTTP client interceptor reads](ADR-0015-http-client-interceptor-body-limit)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
