@@ -11,7 +11,9 @@ one log line per failed call, its meters and its trace headers ([call log and me
 Design: [ADR 0011](ADR-0011-http-client-starters), [ADR 0012](ADR-0012-http-client-changes-found-while-building),
 [ADR 0013](ADR-0013-http-client-retry-and-circuit-breaker-keys),
 [ADR 0014](ADR-0014-http-client-beans-that-retry),
-[ADR 0016](ADR-0016-http-client-call-log-and-meters)
+[ADR 0015](ADR-0015-http-client-interceptor-body-limit),
+[ADR 0016](ADR-0016-http-client-call-log-and-meters),
+[ADR 0017](ADR-0017-http-client-response-body-limit)
 
 ## What it does
 
