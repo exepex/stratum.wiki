@@ -76,6 +76,7 @@
 - [ADR 0014: A client's RestClient and RestTemplate are beans that retry and guard their calls](ADR-0014-http-client-beans-that-retry)
 - [ADR 0015: A limit on the request body an HTTP client interceptor reads](ADR-0015-http-client-interceptor-body-limit)
 - [ADR 0016: The HTTP client's call log key, its redaction signal and its meters](ADR-0016-http-client-call-log-and-meters)
+- [ADR 0017: A limit on the body of a successful answer an HTTP client reads](ADR-0017-http-client-response-body-limit)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
