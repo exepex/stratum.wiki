@@ -56,6 +56,7 @@ Each module page follows the same layout so you always know where to look:
 | Web backward-compatible mode, which keeps existing consumers' error bodies | [web-compatible-mode.md](Modules-web-compatible-mode) |
 | Web response timeouts, for Spring MVC and WebFlux | [web-timeouts.md](Modules-web-timeouts) |
 | Web request body size limit, for Spring MVC and WebFlux | [web-body-limit.md](Modules-web-body-limit) |
+| Web request log line: headers, token claims and switching it off | [web-request-log.md](Modules-web-request-log) |
 | Web MVC (error responses for Spring MVC services) | [stratum-starter-webmvc/README.md](stratum-starter-webmvc) |
 | WebFlux (error responses for reactive services) | [stratum-starter-webflux/README.md](stratum-starter-webflux) |
 | Logging | [stratum-starter-logging/README.md](stratum-starter-logging) |

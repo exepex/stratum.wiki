@@ -34,6 +34,7 @@
 - [Web: backward-compatible mode](Modules-web-compatible-mode)
 - [Web: response timeouts](Modules-web-timeouts)
 - [Web: request body size limit](Modules-web-body-limit)
+- [Web: request log](Modules-web-request-log)
 - [Web MVC: `stratum-starter-webmvc`](stratum-starter-webmvc)
 - [WebFlux: `stratum-starter-webflux`](stratum-starter-webflux)
 - [Logging: `stratum-starter-logging`](stratum-starter-logging)
