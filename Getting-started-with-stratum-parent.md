@@ -1,11 +1,11 @@
 <!-- generated from docs/getting-started/with-stratum-parent.md -->
 # Stratum as your parent POM
 
-**Status: Built, not released.** `stratum-parent` exists and builds the example below. No release is
-published yet, only [snapshots](Getting-started-installation#using-a-snapshot). `0.1.0-SNAPSHOT` is a placeholder
-for the first released version.
+**Status: Built, not released.** `stratum-microservice-parent` and `stratum-parent` exist and build the
+examples below. No release is published yet, only [snapshots](Getting-started-installation#using-a-snapshot).
+`0.1.0-SNAPSHOT` is a placeholder for the first released version.
 
-This guide sets up a service whose `pom.xml` inherits `stratum-parent`. Use it for a new service, or
+This guide sets up a service whose `pom.xml` inherits a Stratum parent. Use it for a new service, or
 for a service whose `pom.xml` has no parent yet. If your service must keep another parent, such as
 `spring-boot-starter-parent` or your company's parent, read
 [Stratum as a dependency, under another parent](Getting-started-with-stratum-bom) instead.
@@ -15,8 +15,15 @@ for a service whose `pom.xml` has no parent yet. If your service must keep anoth
 ## What a parent POM is
 
 A Maven *parent POM* is a `pom.xml` that other projects inherit. The child project gets the parent's
-dependency versions, plugin versions and plugin settings, so it does not repeat them. A project has
-at most one parent.
+dependencies, dependency versions, plugin versions and plugin settings, so it does not repeat them. A
+project has at most one parent.
+
+Stratum has two parents for services:
+
+| Parent | For | What it brings |
+| --- | --- | --- |
+| `stratum-microservice-parent` | A REST microservice | Everything `stratum-parent` brings, plus the [`stratum-starter-microservice` bundle](Modules-bundles) and the test libraries |
+| `stratum-parent` | Any other kind of application, until it has its own parent | The build setup only: you add a bundle or single starters yourself |
 
 `stratum-parent` inherits Spring Boot's own parent, `spring-boot-starter-parent`, through Stratum's
 root POM. So your service gets everything Spring Boot's parent gives, plus:
@@ -28,17 +35,93 @@ root POM. So your service gets everything Spring Boot's parent gives, plus:
 - the executable jar.
 
 The full list, with every setting, is in [Parent POM and BOM](Modules-parent-and-bom#the-parent-pom).
+Why there is one parent per kind of application is in
+[ADR 0019](ADR-0019-one-parent-per-kind-of-application).
 
 ## Before you start
 
 You need JDK 25 and Maven 3.9 or later. The parent checks both and stops the build with an Enforcer
 error if either one is older. See [Installation](Getting-started-installation#prerequisites).
 
-## The complete `pom.xml`
+## The complete `pom.xml` of a microservice
 
 This is the whole `pom.xml` of a REST service that logs, exports metrics and traces, calls other
-services over HTTP and caches results. It uses only starters that are built today: web for Spring
-MVC, logging, observability, the HTTP client and the cache.
+services over HTTP, caches results and has tests:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Stratum's microservice parent: Spring Boot 4.1, Java 25, Stratum's versions, its build checks,
+       the microservice bundle and the test libraries. -->
+  <parent>
+    <groupId>io.github.exepex.stratum</groupId>
+    <artifactId>stratum-microservice-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath/> <!-- look the parent up in the repository, not on disk -->
+  </parent>
+
+  <groupId>com.acme.orders</groupId>
+  <artifactId>order-service</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+</project>
+```
+
+There is no `<dependencies>` section. The parent brings:
+
+| Dependency | Scope | What it gives |
+| --- | --- | --- |
+| `stratum-starter-microservice` | compile | The single starters web MVC, logging, observability, HTTP client and cache ([Bundle starters](Modules-bundles)) |
+| `stratum-test` | test | Stratum's test containers ([Testing](Modules-test)) |
+| `spring-boot-starter-test` | test | JUnit 5, AssertJ, Mockito and Spring Boot's test support |
+
+There is no `<build>` section either: the parent already declares the Spring Boot plugin, which builds
+the executable jar and writes `build-info.properties`, and the Git plugin, which writes `git.properties`.
+
+### Add a starter
+
+Declare it, with no `<version>`. For example, a service that calls secured services:
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>io.github.exepex.stratum</groupId>
+    <artifactId>stratum-starter-oauth2-client</artifactId>
+  </dependency>
+</dependencies>
+```
+
+### Leave a bundled starter out
+
+Declare the bundle again, with an `<exclusion>`. Your own declaration replaces the parent's, so the
+excluded starter is not on your classpath. Here the service drops Stratum's caching:
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>io.github.exepex.stratum</groupId>
+    <artifactId>stratum-starter-microservice</artifactId>
+    <exclusions>
+      <exclusion>
+        <groupId>io.github.exepex.stratum</groupId>
+        <artifactId>stratum-starter-cache</artifactId>
+      </exclusion>
+    </exclusions>
+  </dependency>
+</dependencies>
+```
+
+To keep a starter on the classpath but its module off, set `stratum.<module>.enabled=false` instead
+([Bundle starters](Modules-bundles#leave-a-starter-out)).
+
+## Any other kind of application: `stratum-parent`
+
+A reactive service, a web UI, a batch job or a command-line application has no parent of its own yet.
+Use `stratum-parent` and add the bundle for your kind of application, with the test libraries. This
+is the complete `pom.xml` of a batch job:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -55,31 +138,15 @@ MVC, logging, observability, the HTTP client and the cache.
     <relativePath/> <!-- look the parent up in the repository, not on disk -->
   </parent>
 
-  <groupId>com.acme.orders</groupId>
-  <artifactId>order-service</artifactId>
+  <groupId>com.acme.billing</groupId>
+  <artifactId>invoice-job</artifactId>
   <version>1.0.0-SNAPSHOT</version>
 
   <dependencies>
     <!-- No <version>: stratum-parent manages every published Stratum module. -->
     <dependency>
       <groupId>io.github.exepex.stratum</groupId>
-      <artifactId>stratum-starter-webmvc</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.github.exepex.stratum</groupId>
-      <artifactId>stratum-starter-logging</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.github.exepex.stratum</groupId>
-      <artifactId>stratum-starter-observability</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.github.exepex.stratum</groupId>
-      <artifactId>stratum-starter-http-client</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.github.exepex.stratum</groupId>
-      <artifactId>stratum-starter-cache</artifactId>
+      <artifactId>stratum-starter-batch</artifactId>
     </dependency>
 
     <dependency>
@@ -87,12 +154,14 @@ MVC, logging, observability, the HTTP client and the cache.
       <artifactId>stratum-test</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 </project>
 ```
-
-There is no `<build>` section: the parent already declares the Spring Boot plugin, which builds the
-executable jar and writes `build-info.properties`, and the Git plugin, which writes `git.properties`.
 
 ## What you set yourself
 
@@ -104,7 +173,7 @@ Nothing else in the `pom.xml`. In particular:
   manages. The parent decides it. To change one managed version, for example for an urgent security
   fix, see [Overriding one managed version](Modules-parent-and-bom#overriding-one-managed-version).
 - **No flatten plugin.** Stratum uses `flatten-maven-plugin` only to write fixed version numbers into
-  its own published POMs. `stratum-parent` turns it off for services, so do not add it.
+  its own published POMs. Stratum's parents turn it off for services, so do not add it.
 
 One Maven property is optional: `stratum.coverage.minimum`, the line coverage that the
 `coverage-gate` profile requires ([Tuning the checks](Modules-parent-and-bom#tuning-the-checks)).
@@ -125,8 +194,8 @@ works; its `git.properties` then has no commit.
 
 ## Next steps
 
-Choose the starters, set the minimum configuration and check that the service starts:
-[Installation, step 2](Getting-started-installation#step-2-add-the-starters-you-need).
+Set the minimum configuration and check that the service starts:
+[Installation, step 3](Getting-started-installation#step-3-set-the-minimum-configuration).
 
 ---
 _Copied from [docs/getting-started/with-stratum-parent.md](https://github.com/exepex/stratum/blob/main/docs/getting-started/with-stratum-parent.md); edit it there, not in the wiki._

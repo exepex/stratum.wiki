@@ -35,6 +35,7 @@ stratum/
 │   ├── stratum-build-parent/       # the BOM and the build checks
 │   ├── stratum-build-rules/        # Checkstyle, PMD and Enforcer rules, packaged as a jar
 │   ├── stratum-library-parent/     # parent POM for libs and starters: adds Lombok and Stratum-only checks
+│   ├── stratum-microservice-parent/ # parent POM for a microservice: stratum-parent plus its bundle and test libraries
 │   └── stratum-parent/             # parent POM for services: adds the executable jar and build info,
 │                                   # and skips FindSecBugs' SPRING_ENDPOINT pattern
 ├── libs/
@@ -95,7 +96,9 @@ flowchart TD
     BP -->|parent of| SP[stratum-parent]
     BP -->|parent of| LP[stratum-library-parent]
     LP -->|parent of| LIBS[libs and starters]
-    SP -->|parent of| SVC[a service]
+    SP -->|parent of| MP[stratum-microservice-parent]
+    MP -->|parent of| MSVC[a microservice]
+    SP -->|parent of| SVC[any other service]
     ROOT -->|parent of| BOM
     ROOT -->|parent of| BR
 ```
@@ -115,6 +118,9 @@ flowchart TD
   would hide the service's own files from `/actuator/info`. It also turns off FindSecBugs'
   `SPRING_ENDPOINT` pattern, which marks each Spring endpoint; Stratum's own build keeps it
   ([Tuning the checks](Modules-parent-and-bom#tuning-the-checks)).
+- `stratum-microservice-parent` inherits `stratum-parent` and adds a microservice's dependencies: the
+  `stratum-starter-microservice` bundle, and `stratum-test` and `spring-boot-starter-test` in test scope
+  ([ADR 0019](ADR-0019-one-parent-per-kind-of-application)).
 - `stratum-bom` and `stratum-build-rules` inherit the root `pom.xml` directly: `stratum-build-parent`
   imports the BOM and loads the build rules, so neither can inherit `stratum-build-parent`. The BOM
   is installed without a parent, so it never brings Spring Boot's versions to a service.
@@ -200,7 +206,7 @@ planned next:
 | --- | --- |
 | [0001: Stratum next to a company framework](ADR-0001-coexistence-with-company-frameworks) | Accepted; the startup version check in it is replaced by 0002 |
 | [0002: No startup check of the Spring Boot version](ADR-0002-no-startup-version-check) | Accepted; amended by 0007, which adds a startup warning |
-| [0003: Bundle starters and module switches](ADR-0003-bundle-starters-and-module-switches) | Accepted |
+| [0003: Bundle starters and module switches](ADR-0003-bundle-starters-and-module-switches) | Accepted; decision 3 replaced by 0019 |
 | [0004: Weekly dependency updates with Dependabot](ADR-0004-dependency-updates) | Accepted; two parts replaced by 0005 |
 | [0005: Every version in the root POM](ADR-0005-versions-in-the-root-pom) | Accepted |
 | [0006: Separate starters for Spring MVC and WebFlux](ADR-0006-separate-mvc-and-webflux-starters) | Accepted |
@@ -208,6 +214,7 @@ planned next:
 | [0008: One error format, with a backward-compatible mode on by default](ADR-0008-error-format-and-backward-compatible-mode) | Accepted |
 | [0009: Mark internal types with `@StratumInternal`, and keep packages free of cycles](ADR-0009-public-api-and-no-package-cycles) | Accepted |
 | [0018: The Maven `groupId` is `io.github.exepex.stratum`; Java packages stay under `com.exepex.stratum`](ADR-0018-group-id-io-github-exepex) | Accepted |
+| [0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application) | Accepted |
 | Resilience4j as the resilience engine | Proposed |
 | First cloud provider | Open |
 

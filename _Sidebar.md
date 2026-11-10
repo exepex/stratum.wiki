@@ -29,7 +29,7 @@
 - [Contributing to Stratum](Contributing)
 
 **Modules**
-- [Parent POM and BOM: `stratum-parent` and `stratum-bom`](Modules-parent-and-bom)
+- [Parent POMs and BOM: `stratum-parent`, `stratum-microservice-parent` and `stratum-bom`](Modules-parent-and-bom)
 - [Bundle starters: one dependency per kind of application](Modules-bundles)
 - [Web: `stratum-starter-webmvc` and `stratum-starter-webflux`](Modules-web)
 - [Web: backward-compatible mode](Modules-web-compatible-mode)
@@ -90,6 +90,7 @@
 - [ADR 0016: The HTTP client's call log key, its redaction signal and its meters](ADR-0016-http-client-call-log-and-meters)
 - [ADR 0017: A limit on the body of a successful answer an HTTP client reads](ADR-0017-http-client-response-body-limit)
 - [ADR 0018: The Maven groupId is `io.github.exepex.stratum`; Java packages stay under `com.exepex.stratum`](ADR-0018-group-id-io-github-exepex)
+- [ADR 0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
