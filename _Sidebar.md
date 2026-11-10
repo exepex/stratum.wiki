@@ -13,6 +13,7 @@
 - [Configuration basics](Configuration-basics)
 - [Profiles and environments](Configuration-profiles-and-environments)
 - [Overriding defaults](Configuration-overriding-defaults)
+- [Shared settings](Configuration-shared-settings)
 - [Configuration reference](Configuration-reference)
 
 **Guides**

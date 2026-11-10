@@ -41,7 +41,8 @@ them in the repository's `docs/` folder, not in the wiki
 | [Configuration basics](Configuration-basics) | YAML and properties side by side, property names, types (durations, sizes, lists, maps), environment variables, validation, IDE completion. |
 | [Profiles and environments](Configuration-profiles-and-environments) | Per-environment settings, which source wins, keeping secrets out of files. |
 | [Overriding defaults](Configuration-overriding-defaults) | Changing values, customizers, replacing beans, switching modules off. |
-| [Configuration reference](Configuration-reference) | Every `stratum.*` prefix with a link to its full property table. |
+| [Shared settings](Configuration-shared-settings) | The service's name and environment, the instance ID, the Spring Boot keys Stratum gives a default, a complete example. |
+| [Configuration reference](Configuration-reference) | Every `stratum.*` key with its type, default and description, generated from the code, by module and group, with a link to each module's page. |
 
 ## Modules
 
