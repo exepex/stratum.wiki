@@ -5,6 +5,8 @@
 **Getting started**
 - [Core concepts](Getting-started-concepts)
 - [Installation](Getting-started-installation)
+- [Stratum as your parent POM](Getting-started-with-stratum-parent)
+- [Stratum as a dependency, under another parent](Getting-started-with-stratum-bom)
 - [Quick start: build your first Stratum service](Getting-started-quick-start)
 
 **Configuration**

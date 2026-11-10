@@ -20,8 +20,8 @@ them in the repository's `docs/` folder, not in the wiki
 | --- | --- |
 | New to Spring Boot or to microservices | [Core concepts](Getting-started-concepts) → [Quick start](Getting-started-quick-start) → [Configuration basics](Configuration-basics) |
 | An experienced Spring developer | [Quick start](Getting-started-quick-start) → [Overriding defaults](Configuration-overriding-defaults) → the module pages you need |
-| Moving an existing service to Stratum | [Installation](Getting-started-installation) → [Migrating a service](Guides-migrating-a-service) |
-| Already using your company's framework | [Installation](Getting-started-installation) → [Using Stratum with a company framework](Guides-company-framework) |
+| Moving an existing service to Stratum | [Installation](Getting-started-installation) → [Stratum as your parent POM](Getting-started-with-stratum-parent) or [Stratum as a dependency](Getting-started-with-stratum-bom) → [Migrating a service](Guides-migrating-a-service) |
+| Already using your company's framework | [Installation](Getting-started-installation) → [Stratum as a dependency](Getting-started-with-stratum-bom) → [Using Stratum with a company framework](Guides-company-framework) |
 | Looking up one property | [Configuration reference](Configuration-reference) |
 
 ## Getting started
@@ -30,6 +30,8 @@ them in the repository's `docs/` folder, not in the wiki
 | --- | --- |
 | [Core concepts](Getting-started-concepts) | Starters, beans, auto-configuration, properties and profiles, explained from the beginning, plus a glossary. |
 | [Installation](Getting-started-installation) | Adding Stratum to a service: parent POM or BOM, choosing starters, checking that it works. |
+| [Stratum as your parent POM](Getting-started-with-stratum-parent) | A complete `pom.xml` with `stratum-parent` as the parent, and what the parent sets for you. |
+| [Stratum as a dependency, under another parent](Getting-started-with-stratum-bom) | Complete `pom.xml` examples under `spring-boot-starter-parent` and under a company parent, the properties to set, what you lose without `stratum-parent`, and an older Spring Boot in the parent. |
 | [Quick start](Getting-started-quick-start) | Build a small but complete service step by step: REST API, logs, tracing, a downstream call, tests. |
 
 ## Configuration
