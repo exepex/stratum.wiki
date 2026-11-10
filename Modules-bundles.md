@@ -1,11 +1,11 @@
 <!-- generated from docs/modules/bundles.md -->
 # Bundle starters: one dependency per kind of application
 
-**Status: Built as POMs, not released.** The five bundles exist and pass `mvn verify`. Of the
-single starters they list, logging and observability are built. The web starters bring their Spring
-web stack, Spring MVC or WebFlux, so a bundle starts a web server; their error responses are
-built, and their other features, such as the request log, are planned. The other starters are
-planned and add nothing yet.
+**Status: Built as POMs, not released.** The five bundles exist and pass `mvn verify`. A bundle
+lists only single starters that have code: the web and cache starters are built, and the logging,
+observability and HTTP client starters are partly built, as their pages say. The web starters bring
+their Spring web stack, Spring MVC or WebFlux, so a bundle starts a web server. The security,
+resilience and data-jpa starters join no bundle until they are built.
 
 [← Documentation home](Home) · Decision records: [ADR 0003](ADR-0003-bundle-starters-and-module-switches),
 [ADR 0010](ADR-0010-modules-on-when-present-and-one-compatibility-switch)
@@ -24,14 +24,19 @@ classpath. A single starter never pulls in another unrelated starter.
 
 | Bundle | For | Single starters it adds |
 | --- | --- | --- |
-| `stratum-starter-microservice` | A REST service that other services call | webmvc, logging, observability, http-client, resilience, security |
-| `stratum-starter-reactive-microservice` | The same, written with WebFlux (`Mono` and `Flux`) | webflux, logging, observability, resilience, security; the reactive HTTP client starter joins it once built (planned) |
-| `stratum-starter-web-ui` | A server-rendered web application | webmvc, logging, observability, security |
-| `stratum-starter-batch` | A batch job that reads and writes a database | data-jpa, logging, observability |
+| `stratum-starter-microservice` | A REST service that other services call | webmvc, logging, observability, http-client, cache |
+| `stratum-starter-reactive-microservice` | The same, written with WebFlux (`Mono` and `Flux`) | webflux, logging, observability; the reactive HTTP client starter joins it once built (planned) |
+| `stratum-starter-web-ui` | A server-rendered web application | webmvc, logging, observability |
+| `stratum-starter-batch` | A batch job | logging, observability |
 | `stratum-starter-cli` | A command-line application | logging |
 
 The single starters are described on their own pages, linked from the
 [documentation home](Home#modules).
+
+With the microservice bundle, `@Cacheable` methods are cached in Caffeine, in the service's own
+memory, with Stratum's defaults: at most 10,000 entries per cache, each living 10 minutes, with hits
+and misses measured ([Caffeine](Modules-cache-caffeine)). Add Spring Boot's Redis starter and Spring Boot
+uses Redis instead ([Cache](Modules-cache#add-it)).
 
 ## Add a bundle
 
@@ -67,20 +72,19 @@ names the missing key and `stratum.<module>.enabled=false`
 Adding a starter to a bundle turns its module on in every service that uses the bundle, so it goes
 in the release notes as a breaking change.
 
-> [!WARNING]
-> Once the security starter is built (it is planned), the microservice, reactive microservice and web-ui bundles will bring
-> Spring Security with it, and the security module will be on. Set its issuer, as
-> [Security](Modules-security) shows, or exclude the starter as in
-> [Leave a starter out](#leave-a-starter-out).
+No bundle brings the security starter yet, because it is planned. Once it is built and joins a
+bundle, that bundle will bring Spring Security with the security module on, and the release notes
+will say so.
 
 ## Add more starters
 
-A bundle is a starting point. Add any single starter next to it, for example caching:
+A bundle is a starting point. Add any single starter next to it, for example caching in a
+reactive service:
 
 ```xml
 <dependency>
   <groupId>com.exepex.stratum</groupId>
-  <artifactId>stratum-starter-microservice</artifactId>
+  <artifactId>stratum-starter-reactive-microservice</artifactId>
 </dependency>
 <dependency>
   <groupId>com.exepex.stratum</groupId>
@@ -91,7 +95,7 @@ A bundle is a starting point. Add any single starter next to it, for example cac
 ## Leave a starter out
 
 To keep one of a bundle's starters off your classpath entirely, exclude it. Here the service keeps
-its company's security and drops Stratum's:
+its company's caching and drops Stratum's:
 
 ```xml
 <dependency>
@@ -100,16 +104,17 @@ its company's security and drops Stratum's:
   <exclusions>
     <exclusion>
       <groupId>com.exepex.stratum</groupId>
-      <artifactId>stratum-starter-security</artifactId>
+      <artifactId>stratum-starter-cache</artifactId>
     </exclusion>
   </exclusions>
 </dependency>
 ```
 
 To keep a starter on the classpath without Stratum setting anything up, set its switch to `false`,
-such as `stratum.security.enabled=false`.
-Spring Boot's own setup for the libraries the starter brings still applies, such as Spring
-Security's default login; to avoid that, exclude the starter as above. See
+such as `stratum.cache.enabled=false`.
+Spring Boot's own setup for the libraries the starter brings still applies, such as Spring Boot's
+Caffeine caches, with no bound, for a service with its own `@EnableCaching`; to avoid that, exclude
+the starter as above. See
 [Turn a module off](Configuration-overriding-defaults#level-4-turn-a-module-off).
 
 ## Pick single starters instead
