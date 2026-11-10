@@ -316,7 +316,7 @@ Unit tests (`*Test.java`) run in the `test` phase; integration tests (`*Integrat
 ## What to read next
 
 - Add token validation to your API: [Security](Modules-security)
-- Tune the retries and circuit breaker of the inventory call: [HTTP client](Modules-http-client#retries-and-the-circuit-breaker)
+- Tune the retries and circuit breaker of the inventory call: [HTTP client: retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md)
 - Configure per environment: [Profiles and environments](Configuration-profiles-and-environments)
 - Change any default: [Overriding defaults](Configuration-overriding-defaults)
 

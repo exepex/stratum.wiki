@@ -72,6 +72,7 @@
 - [ADR 0010: Modules on when present, and one compatibility switch](ADR-0010-modules-on-when-present-and-one-compatibility-switch)
 - [ADR 0011: HTTP client starters on Spring HTTP interfaces, with one Stratum block per client](ADR-0011-http-client-starters)
 - [ADR 0012: Changes to the HTTP client starters found while building them](ADR-0012-http-client-changes-found-while-building)
+- [ADR 0013: Retry and circuit breaker keys for the HTTP client starters](ADR-0013-http-client-retry-and-circuit-breaker-keys)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
