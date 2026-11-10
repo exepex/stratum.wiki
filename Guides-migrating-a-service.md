@@ -88,7 +88,7 @@ Check: your security tests pass, and health probes still answer without a token.
 Add `stratum-starter-http-client` (and `stratum-starter-oauth2-client` if you need it); it gives each
 client its own timeouts, connection pool, retries and circuit breaker. A client's error answer becomes a
 `DownstreamException` instead of Spring's subtypes, such as `HttpClientErrorException.NotFound`
-([HTTP client: errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md)). A method that returns `Optional` gets an empty one for a
+([HTTP client: errors](Modules-http-client-errors)). A method that returns `Optional` gets an empty one for a
 `404`, so a `catch` of `NotFound` around it can go. For each downstream service:
 
 1. Turn the hand-written client class into an interface with `@StratumClient("<name>")` and
@@ -100,10 +100,10 @@ client its own timeouts, connection pool, retries and circuit breaker. A client'
    The retry keys are named as in Spring's `@Retryable`: Resilience4j's `max-attempts` counts the first attempt, so
    `max-retries` is one less, and `wait-duration` becomes `delay`. A client written for an earlier Stratum moves `retries`, `retry-delay` and
    `circuit-breaker: true|false` to `retry.max-retries`, `retry.delay` and `circuit-breaker.enabled`
-   ([retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md#moving-from-the-old-keys)).
+   ([retries and the circuit breaker](Modules-http-client-resilience#moving-from-the-old-keys)).
 3. Delete the old `RestTemplate` or `RestClient` bean and its interceptors. Code that keeps a `RestTemplate` or
    `RestClient`, such as a generated client, injects the client's own bean instead
-   ([clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md)).
+   ([clients Stratum did not build](Modules-http-client-own-clients)).
 
 Check: timeouts are what you expect. Trace and correlation headers on these calls are planned
 ([HTTP client → Planned](Modules-http-client#planned)).
@@ -213,7 +213,7 @@ tests to `*IntegrationTest.java` so they run in `mvn verify`.
 | Logback XML, encoders, MDC filters | `stratum-starter-logging` |
 | Error advice, correlation filter | `stratum-starter-webmvc` or `stratum-starter-webflux` |
 | `SecurityFilterChain`, `JwtDecoder`, converters | `stratum-starter-security` |
-| `RestTemplate` beans, interceptors, timeout config | `stratum-starter-http-client`, and the client's own `RestTemplate` or `RestClient` bean ([clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md)) |
+| `RestTemplate` beans, interceptors, timeout config | `stratum-starter-http-client`, and the client's own `RestTemplate` or `RestClient` bean ([clients Stratum did not build](Modules-http-client-own-clients)) |
 | Retry loops, circuit breaker config | `stratum-starter-resilience` |
 | PostgreSQL and Redis test containers | `stratum-test` |
 | Dozens of `<version>` tags | `stratum-parent` or `stratum-bom` |

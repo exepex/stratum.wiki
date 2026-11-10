@@ -1,7 +1,7 @@
 <!-- generated from docs/README.md -->
 # Stratum documentation
 
-Welcome. This is the home of the Stratum documentation. The [project README](https://github.com/exepex/stratum/blob/main/README.md) gives the
+Welcome. This is the home of the Stratum documentation. The [project README](Project-README) gives the
 overview; these pages give the detail: how to set Stratum up, how to configure each part of it, and
 how to use it day to day. The same pages are copied into the
 [Stratum wiki](https://github.com/exepex/stratum/wiki), which also holds the audit reports. Edit
@@ -67,7 +67,7 @@ Each module page follows the same layout so you always know where to look:
 | Observability known gaps, and which backends (OTLP HTTP and gRPC, Prometheus, Zipkin) are tested | [observability-known-gaps.md](Modules-observability-known-gaps) |
 | Security (resource server, JWT) | [security.md](Modules-security) |
 | OAuth2 client (the service's own tokens for the HTTP client) | [oauth2-client.md](Modules-oauth2-client) |
-| HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md), [errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md), [mocked clients](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-mocks.md), [retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md), [clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md), [headers and interceptors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md), [call log and meters](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-observability.md) |
+| HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](Modules-http-client-auth), [errors](Modules-http-client-errors), [mocked clients](Modules-http-client-mocks), [retries and the circuit breaker](Modules-http-client-resilience), [clients Stratum did not build](Modules-http-client-own-clients), [headers and interceptors](Modules-http-client-headers), [call log and meters](Modules-http-client-observability) |
 | Resilience | [resilience.md](Modules-resilience) |
 | Data (JPA, connection pool, transactions) | [data-jpa.md](Modules-data-jpa) |
 | Cache | [cache.md](Modules-cache) |

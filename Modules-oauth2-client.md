@@ -5,7 +5,7 @@ Brings Spring Security's OAuth2 client, so that an [HTTP client](Modules-http-cl
 (`auth.client-credentials`). It adds no keys of its own: the registrations use Spring Security's standard keys under
 `spring.security.oauth2.client`.
 
-[← Documentation home](Home) · How the token is sent: [HTTP client: auth](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md#client-credentials)
+[← Documentation home](Home) · How the token is sent: [HTTP client: auth](Modules-http-client-auth#client-credentials)
 
 ## Add it
 
@@ -26,7 +26,7 @@ Brings Spring Security's OAuth2 client, so that an [HTTP client](Modules-http-cl
   security starter itself, Spring Boot's security set-up applies as usual.
 
 The HTTP client starter does the rest: it fetches each registration's token once at a time, keeps it until shortly
-before it expires, and sends it on the client's calls. [HTTP client: auth](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md#client-credentials)
+before it expires, and sends it on the client's calls. [HTTP client: auth](Modules-http-client-auth#client-credentials)
 shows a full example and what happens when the identity provider fails.
 
 ## Switch it off

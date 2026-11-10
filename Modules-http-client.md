@@ -4,8 +4,8 @@
 **Status: Partly built.** Calls to other services through Java interfaces marked `@StratumClient`. Each client
 gets its own address, timeouts and bounded connection pool from one settings block, and Apache HttpClient 5 sends
 its calls, with retries, a time limit for the whole call, a circuit breaker, its credential or token, its
-[headers and interceptors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md), one exception per failure ([errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md)),
-one log line per failed call, its meters and its trace headers ([call log and meters](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-observability.md)).
+[headers and interceptors](Modules-http-client-headers), one exception per failure ([errors](Modules-http-client-errors)),
+one log line per failed call, its meters and its trace headers ([call log and meters](Modules-http-client-observability)).
 
 [← Documentation home](Home) · Property prefix: `stratum.http-client` ·
 Design: [ADR 0011](ADR-0011-http-client-starters), [ADR 0012](ADR-0012-http-client-changes-found-while-building),
@@ -115,11 +115,11 @@ in proxy and server logs that Stratum does not control. Send it in the request b
 | --- | --- |
 | Timeouts | A connection must open within `connect-timeout` (2s). The first byte of an answer, and each byte after it, must come within `timeout` (5s). An answer whose body keeps coming is cut off when `total-timeout` runs out, except a streamed download ([Streaming](#streaming)). |
 | A pool per client | At most `max-connections` (50) connections. A call that finds them all busy waits at most `max-wait` (2s), then fails. A slow service fills only its own client's pool. |
-| Safe retries | A call is sent again only when that is safe ([retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md)). Apache HttpClient 5's own retries are off. |
+| Safe retries | A call is sent again only when that is safe ([retries and the circuit breaker](Modules-http-client-resilience)). Apache HttpClient 5's own retries are off. |
 | A time limit per call | The whole call, retries, waits and the answer's body included, ends within `total-timeout` (8s), except a streamed download's body. A call that does not read the body, such as a method that returns `void`, gets its status and headers, and the rest of the body is dropped. |
 | A circuit breaker | When most recent calls fail, the client stops calling the service for a while and fails at once. |
-| Clear errors | A timeout ends with `SX-HTTPC-0001` (`504`), no answer with `SX-HTTPC-0002` (`503`), an open breaker with `SX-HTTPC-0003` (`503`), and an error answer with a `DownstreamException` holding at most 64 KB of its body ([errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md)). |
-| A limit on answers | A successful answer's body is read up to `response-body-limit` (32 MB); a larger one fails with `SX-HTTPC-0006` ([errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md#the-answer-body-is-read-up-to-32-mb)). A method returning `InputStream` is not limited. |
+| Clear errors | A timeout ends with `SX-HTTPC-0001` (`504`), no answer with `SX-HTTPC-0002` (`503`), an open breaker with `SX-HTTPC-0003` (`503`), and an error answer with a `DownstreamException` holding at most 64 KB of its body ([errors](Modules-http-client-errors)). |
+| A limit on answers | A successful answer's body is read up to `response-body-limit` (32 MB); a larger one fails with `SX-HTTPC-0006` ([errors](Modules-http-client-errors#the-answer-body-is-read-up-to-32-mb)). A method returning `InputStream` is not limited. |
 | No redirects | A `3xx` answer is returned as it is and never followed. |
 | Gzip | Answers compressed with gzip are accepted and unpacked. |
 | Fresh connections | A connection unused for `idle-timeout` (30s) is closed. One unused for more than about 2 seconds is checked before it is used again, so one the server or a load balancer closed meanwhile is replaced. A server's `Keep-Alive: timeout` is honoured. A connection older than `connection-lifetime` (5m) is not used again, so calls follow a change of the service's address. |
@@ -144,7 +144,7 @@ the shared default, which wins over Stratum's.
 | `max-wait` | duration | `2s` | no such key | How long a call waits for a free connection before it fails. |
 | `idle-timeout` | duration | `30s` | no such key | How long a connection may stay unused before it is closed. |
 | `connection-lifetime` | duration | `5m` | no such key | How old a connection may get before it is closed instead of used again. |
-| `retry.max-retries` | int | `3` | no such key | How many times a failed call may be sent again, from 0 to 9. `0` sends each call once ([retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md)). |
+| `retry.max-retries` | int | `3` | no such key | How many times a failed call may be sent again, from 0 to 9. `0` sends each call once ([retries and the circuit breaker](Modules-http-client-resilience)). |
 | `retry.backoff-policy` | `exponential` or `fixed` | `exponential` | no such key | `exponential`: each wait is `multiplier` times the last. `fixed`: every wait is `delay`. Each wait is spread at random by up to half. |
 | `retry.delay` | duration | `200ms` | no such key | The wait before the first retry. |
 | `retry.multiplier` | number | `2.0` | no such key | How much each wait grows, from 1.0 to 10.0. Only with `exponential`. |
@@ -156,22 +156,22 @@ the shared default, which wins over Stratum's.
 | `circuit-breaker.minimum-number-of-calls` | int | `100` | no such key | How many attempts the breaker must see before it may open, from 1 to 10000. |
 | `circuit-breaker.wait-duration-in-open-state` | duration | `60s` | no such key | How long every call fails at once, without being sent, while the breaker is open. |
 | `circuit-breaker.permitted-number-of-calls-in-half-open-state` | int | `10` | no such key | How many trial calls go through after the open state, from 1 to 1000. |
-| `circuit-breaker.slow-call-duration-threshold` | duration | unset: Resilience4j's `60s` | no such key | How long an attempt may take before it counts as slow ([the slow-call rule](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md#the-circuit-breaker-group)). |
+| `circuit-breaker.slow-call-duration-threshold` | duration | unset: Resilience4j's `60s` | no such key | How long an attempt may take before it counts as slow ([the slow-call rule](Modules-http-client-resilience#the-circuit-breaker-group)). |
 | `circuit-breaker.slow-call-rate-threshold` | percent | unset: Resilience4j's `100` | no such key | The share of slow attempts, from 1 to 100, that opens the breaker. Only with `slow-call-duration-threshold`. |
 | `shared-pool` | boolean | `false` | no such key | With `true`, the client uses one pool shared by every client that sets it, instead of its own. That pool takes its size, connect timeout, idle timeout and lifetime from `defaults`; the client keeps its own `timeout` and `max-wait`. |
 | `interfaces` | list of interface names | none | no such key | Generated interfaces, by full name such as `com.partner.OrdersApi`, that call this client's service with all its settings, as a `@StratumClient` interface does ([Clients Stratum did not build](#clients-stratum-did-not-build)). Not allowed under `defaults`. |
-| `call-log` | `errors`, `all` or `none` | `errors` | no such key | Which calls write a log line: `errors`, one WARN per failed call; `all`, also one INFO per success; `none`, no line ([call log and meters](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-observability.md)). |
-| `trace-headers` | boolean | `true` | no such key | With `true`, each call sends `X-Correlation-Id` from the logging context when it has none; with `false`, it sends no trace, baggage or correlation header, such as to a third party ([trace headers](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-observability.md#trace-headers)). |
-| `mock` | boolean | `false` | no such key | Whether the client answers from files under `stratum-mocks` and from test scripts instead of calling its service, for a service not deployed yet and for tests. Logs a `WARN` at every startup ([Mocked clients](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-mocks.md)). |
-| `auth.api-key` | text | unset | no such key | An API key sent on every call of the client, from a placeholder such as `${GEO_API_KEY}`. Not allowed under `defaults`, like every `auth` key ([Auth and mTLS](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-auth.md)). |
+| `call-log` | `errors`, `all` or `none` | `errors` | no such key | Which calls write a log line: `errors`, one WARN per failed call; `all`, also one INFO per success; `none`, no line ([call log and meters](Modules-http-client-observability)). |
+| `trace-headers` | boolean | `true` | no such key | With `true`, each call sends `X-Correlation-Id` from the logging context when it has none; with `false`, it sends no trace, baggage or correlation header, such as to a third party ([trace headers](Modules-http-client-observability#trace-headers)). |
+| `mock` | boolean | `false` | no such key | Whether the client answers from files under `stratum-mocks` and from test scripts instead of calling its service, for a service not deployed yet and for tests. Logs a `WARN` at every startup ([Mocked clients](Modules-http-client-mocks)). |
+| `auth.api-key` | text | unset | no such key | An API key sent on every call of the client, from a placeholder such as `${GEO_API_KEY}`. Not allowed under `defaults`, like every `auth` key ([Auth and mTLS](Modules-http-client-auth)). |
 | `auth.api-key-header` | text | `X-Api-Key` | no such key | The header that carries the API key. Only with `auth.api-key`. |
 | `auth.bearer` | text | unset | no such key | A fixed token sent as `Authorization: Bearer` on every call. |
 | `auth.basic.username`, `auth.basic.password` | text | unset | no such key | Credentials sent with HTTP Basic authentication on every call. Both are required. |
 | `auth.client-credentials` | text | unset | no such key | The `spring.security.oauth2.client.registration` whose token the service sends as itself. Needs `stratum-starter-oauth2-client`. |
 | `auth.token-relay` | `true`/`false` | `false` | no such key | Sends the caller's access token, as Spring Security's resource server verified it. |
-| `headers` | map of header name to value | none | no such key | Headers sent on every call, such as `[X-Partner-Id]: orders`. A client's are added to those under `defaults`; for the same name the client's value wins, and an empty value drops the default ([Headers and interceptors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md)). `Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization` and the client's API key header are refused. |
-| `interceptor-body-limit` | data size | `1MB` | no such key | The most of a request body an interceptor may read with `body()`, from `1B` to `1GB`; a larger body fails with `SX-HTTPC-0005` before it is sent ([bodies](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md#bodies)). `0` is refused. |
-| `response-body-limit` | data size | `32MB` | no such key | The most of a successful answer's body the client reads, after gzip is undone, from `1B` to `1GB`, or `-1` for no limit. A larger body fails with `SX-HTTPC-0006`; a body the call does not read is dropped once it passes the limit. A method returning `InputStream` is not limited; a `Resource` is ([errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md#the-answer-body-is-read-up-to-32-mb)). `0` is refused. |
+| `headers` | map of header name to value | none | no such key | Headers sent on every call, such as `[X-Partner-Id]: orders`. A client's are added to those under `defaults`; for the same name the client's value wins, and an empty value drops the default ([Headers and interceptors](Modules-http-client-headers)). `Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization` and the client's API key header are refused. |
+| `interceptor-body-limit` | data size | `1MB` | no such key | The most of a request body an interceptor may read with `body()`, from `1B` to `1GB`; a larger body fails with `SX-HTTPC-0005` before it is sent ([bodies](Modules-http-client-headers#bodies)). `0` is refused. |
+| `response-body-limit` | data size | `32MB` | no such key | The most of a successful answer's body the client reads, after gzip is undone, from `1B` to `1GB`, or `-1` for no limit. A larger body fails with `SX-HTTPC-0006`; a body the call does not read is dropped once it passes the limit. A method returning `InputStream` is not limited; a `Resource` is ([errors](Modules-http-client-errors#the-answer-body-is-read-up-to-32-mb)). `0` is refused. |
 | `copy-headers` | list of header names | none | no such key | Headers copied from the request the service is answering onto each call made while answering it, such as `X-Tenant`. A client's list is joined with the one under `defaults`. Outside a request nothing is copied. The same headers as in `headers` are refused. |
 | `ssl-bundle` | text | unset | no such key | The name of a `spring.ssl.bundle.*` bundle whose certificate the client presents (mutual TLS). Not allowed under `defaults`, nor with `shared-pool`. |
 | `spring.http.clients.imperative.factory` | `http-components`, `jetty`, `reactor`, `jdk` or `simple` | `jdk` | unset: detects the engine, Apache HttpClient 5 first | The engine of the RestClients Stratum did not build. Stratum's own clients always use Apache HttpClient 5 ([Clients Stratum did not build](#clients-stratum-did-not-build)). |
@@ -179,7 +179,7 @@ the shared default, which wins over Stratum's.
 Every duration must be above 0, `auth` holds exactly one kind, and no refused header is in `headers` or
 `copy-headers`. A setting that breaks a rule stops startup with `SX-CORE-1003`, naming the rule, never the value; the
 rules of `retry` and `circuit-breaker` are listed on
-[retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md#startup-errors).
+[retries and the circuit breaker](Modules-http-client-resilience#startup-errors).
 
 Spring Boot's own settings of an HTTP service group, `spring.http.serviceclient.<name>.*`, do not apply to a Stratum
 client: Stratum builds its client. Setting one for a Stratum client's name stops startup with `SX-HTTPC-1001`, naming
@@ -273,7 +273,7 @@ stratum:
 
 Every call of a client's interface runs through the client's retries, and each attempt through its circuit breaker.
 Which calls are retried, what the breaker counts, both groups of keys with full examples in YAML, properties and Java,
-and the rules the keys cannot express are on [HTTP client: retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md).
+and the rules the keys cannot express are on [HTTP client: retries and the circuit breaker](Modules-http-client-resilience).
 
 ## Configure in Java
 
@@ -323,9 +323,9 @@ StratumClientCustomizer inventoryCsv() {
 ```
 
 For headers and for code that changes each call, use `headers`, `copy-headers` and interceptors instead
-([Headers and interceptors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md)): a request interceptor added here makes Spring hold every request
+([Headers and interceptors](Modules-http-client-headers)): a request interceptor added here makes Spring hold every request
 body in memory. The same customizer changes the client's `RestClient` bean; its `customizeRestTemplate` changes the
-client's `RestTemplate` bean ([clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md#configure-in-java)).
+client's `RestTemplate` bean ([clients Stratum did not build](Modules-http-client-own-clients#configure-in-java)).
 
 Spring Boot's `RestClientCustomizer` beans also apply to Stratum's clients, before Stratum's settings; a request
 factory one of them sets is replaced by Stratum's.
@@ -420,12 +420,12 @@ stratum:
 A name that is not an interface on the classpath stops startup with `SX-HTTPC-1007`; an interface marked
 `@StratumClient` for another client stops it with `SX-HTTPC-1008`. A generated interface cannot carry
 `@StratumClient(interceptors = ...)`, so only a `GlobalClientInterceptor` that checks `request.client()` reaches it
-([interceptors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-headers.md#interceptors)).
+([interceptors](Modules-http-client-headers#interceptors)).
 
 **A generated client that takes a `RestClient` or a `RestTemplate`** injects the client's own bean,
 `@Qualifier("partner") RestClient` or `RestTemplate`, with its address, timeouts, pool, credential, retries and circuit
 breaker; **a client with its own engine** reads `stratumHttpClients.settings("partner")`. Both are on
-[clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md).
+[clients Stratum did not build](Modules-http-client-own-clients).
 
 ## How it is wired
 
@@ -438,13 +438,13 @@ only, with the client's Apache HttpClient 5 pool.
 
 What a failed call writes, with and without the logging starter, what its redaction masks in the called URL, the
 `call-log` and `trace-headers` keys with full examples, the trace headers and every meter are on
-[HTTP client: call log and meters](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-observability.md).
+[HTTP client: call log and meters](Modules-http-client-observability).
 
 ## Errors
 
 What a failed call throws, `DownstreamException`, a `404` read as an empty `Optional`, mapping an error answer to your
 own exception, the 64 KB read of an error body, the limit on a successful answer and the startup errors are on
-[HTTP client: errors](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-errors.md).
+[HTTP client: errors](Modules-http-client-errors).
 
 ## Planned
 

@@ -66,7 +66,7 @@ design at 21:43Z (issue #263). Replaces one part of [ADR 0011](ADR-0011-http-cli
     the value. `max-retries` stays at most 9 and trial calls at most 1000, so neither can flood a downstream.
   - Maintainability and scalability: two records merged like the other settings, on stable Resilience4j APIs, and
     one noisy client can open early without making the others stricter.
-- The keys are documented on [HTTP client: retries and the circuit breaker](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-resilience.md).
+- The keys are documented on [HTTP client: retries and the circuit breaker](Modules-http-client-resilience).
 
 ---
 _Copied from [docs/adr/0013-http-client-retry-and-circuit-breaker-keys.md](https://github.com/exepex/stratum/blob/main/docs/adr/0013-http-client-retry-and-circuit-breaker-keys.md); edit it there, not in the wiki._

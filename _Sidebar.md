@@ -1,5 +1,6 @@
 <!-- generated from docs/README.md -->
 **[Home](Home)**
+- [Project README](Project-README)
 
 **Getting started**
 - [Core concepts](Getting-started-concepts)
@@ -45,6 +46,13 @@
 - [Security: `stratum-starter-security`](Modules-security)
 - [OAuth2 client: `stratum-starter-oauth2-client`](Modules-oauth2-client)
 - [HTTP client: `stratum-starter-http-client`](Modules-http-client)
+- [HTTP client: auth and mTLS](Modules-http-client-auth)
+- [HTTP client: errors](Modules-http-client-errors)
+- [HTTP client: mocked clients and `MockClient`](Modules-http-client-mocks)
+- [HTTP client: retries and the circuit breaker](Modules-http-client-resilience)
+- [HTTP client: clients Stratum did not build](Modules-http-client-own-clients)
+- [HTTP client: headers and interceptors](Modules-http-client-headers)
+- [HTTP client: call log and meters](Modules-http-client-observability)
 - [Resilience: `stratum-starter-resilience`](Modules-resilience)
 - [Data: `stratum-starter-data-jpa`](Modules-data-jpa)
 - [Cache: `stratum-starter-cache`](Modules-cache)

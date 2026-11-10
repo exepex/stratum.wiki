@@ -62,7 +62,7 @@ stands, ADR 0011 decision 4.4 included.
   freed before any wait (throughput); no log line added (log volume); two beans per client, and every error answer
   closed inside its attempt (memory and leaks); nothing new read or logged (data leaks); the credential only as configured (security); the retry rules
   in one place (maintainability); state per client only (scalability).
-- The documentation is [clients Stratum did not build](https://github.com/exepex/stratum/blob/main/docs/modules/http-client-own-clients.md).
+- The documentation is [clients Stratum did not build](Modules-http-client-own-clients).
 
 ---
 _Copied from [docs/adr/0014-http-client-beans-that-retry.md](https://github.com/exepex/stratum/blob/main/docs/adr/0014-http-client-beans-that-retry.md); edit it there, not in the wiki._
