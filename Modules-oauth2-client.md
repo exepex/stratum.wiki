@@ -11,7 +11,7 @@ Brings Spring Security's OAuth2 client, so that an [HTTP client](Modules-http-cl
 
 ```xml
 <dependency>
-  <groupId>com.exepex.stratum</groupId>
+  <groupId>io.github.exepex.stratum</groupId>
   <artifactId>stratum-starter-oauth2-client</artifactId>
 </dependency>
 ```

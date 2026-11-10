@@ -204,7 +204,7 @@ planned next:
 | [0007: Warn when Spring Boot is outside the supported line](ADR-0007-spring-boot-version-warning) | Accepted |
 | [0008: One error format, with a backward-compatible mode on by default](ADR-0008-error-format-and-backward-compatible-mode) | Accepted |
 | [0009: Mark internal types with `@StratumInternal`, and keep packages free of cycles](ADR-0009-public-api-and-no-package-cycles) | Accepted |
-| Maven `groupId` and Java package names | Decided by the owner: `com.exepex.stratum`, and packages under `com.exepex.stratum` |
+| [0018: The Maven `groupId` is `io.github.exepex.stratum`; Java packages stay under `com.exepex.stratum`](ADR-0018-group-id-io-github-exepex) | Accepted |
 | Resilience4j as the resilience engine | Proposed |
 | First cloud provider | Open |
 
