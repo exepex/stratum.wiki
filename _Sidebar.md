@@ -26,6 +26,7 @@
 - [Error and warning codes](Guides-error-codes)
 - [Troubleshooting](Guides-troubleshooting)
 - [Frequently asked questions](Guides-faq)
+- [Release notes: Stratum 0.1.0](Releases-0.1.0)
 - [Contributing to Stratum](Contributing)
 
 **Modules**
@@ -91,6 +92,7 @@
 - [ADR 0017: A limit on the body of a successful answer an HTTP client reads](ADR-0017-http-client-response-body-limit)
 - [ADR 0018: The Maven groupId is `io.github.exepex.stratum`; Java packages stay under `com.exepex.stratum`](ADR-0018-group-id-io-github-exepex)
 - [ADR 0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application)
+- [ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
