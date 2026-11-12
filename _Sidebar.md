@@ -94,6 +94,7 @@
 - [ADR 0018: The Maven groupId is `io.github.exepex.stratum`; Java packages stay under `com.exepex.stratum`](ADR-0018-group-id-io-github-exepex)
 - [ADR 0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application)
 - [ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
+- [ADR 0021: Publish to Maven Central only when the owner runs it](ADR-0021-publish-only-when-the-owner-runs-it)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
