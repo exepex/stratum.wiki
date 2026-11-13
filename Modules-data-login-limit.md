@@ -1,7 +1,7 @@
-<!-- generated from docs/modules/data-jpa-login-limit.md -->
+<!-- generated from docs/modules/data-login-limit.md -->
 # Data: the PostgreSQL login limit
 
-[← Data module](Modules-data-jpa) · Driver property: `loginTimeout`
+[← Data module](Modules-data) · Driver property: `loginTimeout`
 
 The PostgreSQL driver waits with no limit, by default, for a database to answer a new connection.
 A database that accepts the connection and then never answers, such as a hung server, would hold
@@ -112,4 +112,4 @@ never answers a fixed-size executor can fill up. It is no cure for the threads a
 - `stratum.data.enabled=false` turns the limit off with the rest of the data module.
 
 ---
-_Copied from [docs/modules/data-jpa-login-limit.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-jpa-login-limit.md); edit it there, not in the wiki._
+_Copied from [docs/modules/data-login-limit.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-login-limit.md); edit it there, not in the wiki._

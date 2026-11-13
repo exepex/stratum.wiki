@@ -1,7 +1,7 @@
-<!-- generated from docs/modules/data-jpa-tls-check.md -->
+<!-- generated from docs/modules/data-tls-check.md -->
 # Data: the database TLS check
 
-[← Data module](Modules-data-jpa) · Logger: `com.exepex.stratum.data.DatabaseTlsCheck`
+[← Data module](Modules-data) · Logger: `com.exepex.stratum.data.DatabaseTlsCheck`
 
 A connection to the database that is not encrypted sends every query, every row and the password
 in clear text across the network. Shortly after the service starts, the data starter checks
@@ -88,7 +88,7 @@ wait, and the service is up all the while.
   Spring Boot's `dataSource`, which Stratum sets, and HikariCP's own 30 seconds for a pool not bound
   to `spring.datasource.hikari.*`.
 - On a pool the check starts, as at startup, the PostgreSQL driver's `loginTimeout` decides:
-  Stratum's [login limit](Modules-data-jpa-login-limit), 3 seconds for Spring Boot's pool, or your own.
+  Stratum's [login limit](Modules-data-login-limit), 3 seconds for Spring Boot's pool, or your own.
   With Stratum's limit, the check of a server that never answers took about 4 seconds in Stratum's
   tests.
 - With `spring.datasource.connection-fetch=lazy`, the first borrow can take that time twice.
@@ -111,4 +111,4 @@ wait, and the service is up all the while.
   by an explicit decision.
 
 ---
-_Copied from [docs/modules/data-jpa-tls-check.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-jpa-tls-check.md); edit it there, not in the wiki._
+_Copied from [docs/modules/data-tls-check.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-tls-check.md); edit it there, not in the wiki._

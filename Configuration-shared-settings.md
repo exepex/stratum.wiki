@@ -93,7 +93,7 @@ the Spring Boot keys it sets, with both defaults:
 [Web](Modules-web#properties),
 [Logging](stratum-starter-logging#properties),
 [Observability](stratum-starter-observability#properties),
-[Data](Modules-data-jpa#properties) and [Cache](Modules-cache#properties). The planned
+[Data](Modules-data#properties) and [Cache](Modules-cache#properties). The planned
 modules' pages list theirs. The HTTP client starters are the one exception: each client's settings live
 under `stratum.http-client.clients.<name>.*`, and Spring Boot's `spring.http.serviceclient.*` keys do not apply
 ([ADR 0011](ADR-0011-http-client-starters)).

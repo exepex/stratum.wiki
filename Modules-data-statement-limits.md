@@ -1,7 +1,7 @@
-<!-- generated from docs/modules/data-jpa-statement-limits.md -->
+<!-- generated from docs/modules/data-statement-limits.md -->
 # Data: statement time limits
 
-[← Data module](Modules-data-jpa) · Property: `stratum.data.query-timeout`
+[← Data module](Modules-data) · Property: `stratum.data.query-timeout`
 
 A SQL statement that never ends holds its connection, and a few of them empty the pool for every
 other request. The data starter gives every statement a time limit and cancels it when the limit
@@ -68,7 +68,7 @@ stratum:
 negative value stops startup with `SX-CORE-1003`. The limit applies to every data source bean.
 Flyway's and Liquibase's own connections get none.
 
-To set it in Java, see [Configure in Java](Modules-data-jpa#configure-in-java).
+To set it in Java, see [Configure in Java](Modules-data#configure-in-java).
 
 ## Cost
 
@@ -103,4 +103,4 @@ issue #365 tracks a cheaper registration.
   that is at most `maximum-pool-size` connections.
 
 ---
-_Copied from [docs/modules/data-jpa-statement-limits.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-jpa-statement-limits.md); edit it there, not in the wiki._
+_Copied from [docs/modules/data-statement-limits.md](https://github.com/exepex/stratum/blob/main/docs/modules/data-statement-limits.md); edit it there, not in the wiki._

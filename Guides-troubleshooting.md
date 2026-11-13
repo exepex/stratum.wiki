@@ -92,8 +92,8 @@ service:
 | Calls to another service time out | [HTTP client → Troubleshooting](Modules-http-client#troubleshooting) |
 | `CallNotPermittedException` | [Resilience → Troubleshooting](Modules-resilience#troubleshooting) |
 | No trace IDs in logs, or traces broken between services | [Observability → Troubleshooting](stratum-starter-observability#troubleshooting) |
-| Connection pool exhausted | [Data → Troubleshooting](Modules-data-jpa#troubleshooting) |
-| A statement cancelled with `SX-DATA-1003` | [Data → Statement time limits](Modules-data-jpa-statement-limits) |
+| Connection pool exhausted | [Data → Troubleshooting](Modules-data#troubleshooting) |
+| A statement cancelled with `SX-DATA-1003` | [Data → Statement time limits](Modules-data-statement-limits) |
 | Messages in a dead-letter topic | [Kafka → Troubleshooting](Modules-kafka#troubleshooting) |
 
 ### Change a log level without a redeploy
