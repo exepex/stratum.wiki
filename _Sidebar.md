@@ -26,6 +26,7 @@
 - [Error and warning codes](Guides-error-codes)
 - [Troubleshooting](Guides-troubleshooting)
 - [Frequently asked questions](Guides-faq)
+- [Release notes: Stratum 0.2.0](Releases-0.2.0)
 - [Release notes: Stratum 0.1.0](Releases-0.1.0)
 - [Contributing to Stratum](Contributing)
 
@@ -36,6 +37,7 @@
 - [Web: backward-compatible mode](Modules-web-compatible-mode)
 - [Web: response timeouts](Modules-web-timeouts)
 - [Web: request body size limit](Modules-web-body-limit)
+- [Web: database failures](Modules-web-database-errors)
 - [Web: request log](Modules-web-request-log)
 - [Web MVC: `stratum-starter-webmvc`](stratum-starter-webmvc)
 - [WebFlux: `stratum-starter-webflux`](stratum-starter-webflux)

@@ -62,6 +62,7 @@ Each module page follows the same layout so you always know where to look:
 | Web backward-compatible mode, which keeps existing consumers' error bodies | [web-compatible-mode.md](Modules-web-compatible-mode) |
 | Web response timeouts, for Spring MVC and WebFlux | [web-timeouts.md](Modules-web-timeouts) |
 | Web request body size limit, for Spring MVC and WebFlux | [web-body-limit.md](Modules-web-body-limit) |
+| Web answers to database failures: `503` for a busy database, `409` for a data conflict | [web-database-errors.md](Modules-web-database-errors) |
 | Web request log line: headers, token claims and switching it off | [web-request-log.md](Modules-web-request-log) |
 | Web MVC (error responses for Spring MVC services) | [stratum-starter-webmvc/README.md](stratum-starter-webmvc) |
 | WebFlux (error responses for reactive services) | [stratum-starter-webflux/README.md](stratum-starter-webflux) |
@@ -104,6 +105,7 @@ Each module page follows the same layout so you always know where to look:
 | [Error and warning codes](Guides-error-codes) | What Stratum's codes look like, the internal and external error objects, using codes in your service, and every code with its fix. |
 | [Troubleshooting](Guides-troubleshooting) | Finding out what Stratum configured, and fixes for common problems. |
 | [FAQ](Guides-faq) | Short answers to common questions. |
+| [Release notes for 0.2.0](Releases-0.2.0) | Not released yet: the changes on `main` since 0.1.0, with the steps to migrate. |
 | [Release notes for 0.1.0](Releases-0.1.0) | What Stratum's first release contains, the modules left out of it and its known gaps. |
 
 ## Architecture decisions
