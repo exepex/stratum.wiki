@@ -62,6 +62,7 @@
 - [Data: `stratum-starter-data-jpa`](Modules-data-jpa)
 - [Data: statement time limits](Modules-data-jpa-statement-limits)
 - [Data: the database TLS check](Modules-data-jpa-tls-check)
+- [Data: the PostgreSQL login limit](Modules-data-jpa-login-limit)
 - [Cache: `stratum-starter-cache`](Modules-cache)
 - [Cache: when Redis is down](Modules-cache-redis-down)
 - [Cache: stored values](Modules-cache-values)
