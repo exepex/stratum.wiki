@@ -62,6 +62,7 @@
 - [HTTP client: call log and meters](Modules-http-client-observability)
 - [Resilience: `stratum-starter-resilience`](Modules-resilience)
 - [Data: `stratum-starter-data-jpa`](Modules-data-jpa)
+- [Data: `stratum-starter-jdbc`](Modules-jdbc)
 - [Data: the JDBC boundary, `stratum-data`](Modules-data)
 - [Data: statement time limits](Modules-data-statement-limits)
 - [Data: the database TLS check](Modules-data-tls-check)
