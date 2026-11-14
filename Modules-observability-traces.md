@@ -2,6 +2,8 @@
 # Observability: traces
 
 This page belongs to the [observability starter](stratum-starter-observability).
+With a data starter, each SQL statement in a sampled trace gets a span of its own; see
+[Query spans](Modules-data-query-spans).
 
 ## Correlation ID
 

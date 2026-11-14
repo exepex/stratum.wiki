@@ -79,7 +79,7 @@ Each module page follows the same layout so you always know where to look:
 | OAuth2 client (the service's own tokens for the HTTP client) | [oauth2-client.md](Modules-oauth2-client) |
 | HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](Modules-http-client-auth), [errors](Modules-http-client-errors), [mocked clients](Modules-http-client-mocks), [retries and the circuit breaker](Modules-http-client-resilience), [clients Stratum did not build](Modules-http-client-own-clients), [headers and interceptors](Modules-http-client-headers), [call log and meters](Modules-http-client-observability) |
 | Resilience | [resilience.md](Modules-resilience) |
-| Data (JPA, JDBC, connection pool, transactions) | [data-jpa.md](Modules-data-jpa), [jdbc.md](Modules-jdbc), [data.md](Modules-data) (the JDBC boundary every data starter shares), [statement time limits](Modules-data-statement-limits), [TLS check](Modules-data-tls-check), [PostgreSQL login limit](Modules-data-login-limit) |
+| Data (JPA, JDBC, connection pool, transactions) | [data-jpa.md](Modules-data-jpa), [jdbc.md](Modules-jdbc), [data.md](Modules-data) (the JDBC boundary every data starter shares), [statement time limits](Modules-data-statement-limits), [TLS check](Modules-data-tls-check), [PostgreSQL login limit](Modules-data-login-limit), [query spans](Modules-data-query-spans) |
 | Cache | [cache.md](Modules-cache) |
 | Cache when Redis is down | [cache-redis-down.md](Modules-cache-redis-down) |
 | Cache stored values | [cache-values.md](Modules-cache-values) |

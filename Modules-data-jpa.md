@@ -79,8 +79,8 @@ spring:
 ## What you get
 
 Everything [`stratum-data`](Modules-data#what-you-get) gives: clean database errors, statement time
-limits, the TLS check, the short pool wait, the PostgreSQL login limit, the leak alarm check and the
-transaction time limit. And for Hibernate:
+limits, the TLS check, the short pool wait, the PostgreSQL login limit, the leak alarm check, the
+transaction time limit and [query spans](Modules-data-query-spans). And for Hibernate:
 
 | Feature | Behaviour | Applies |
 | --- | --- | --- |

@@ -24,7 +24,6 @@ the service sends the same OTLP whatever the backend.
 
 | Gap | Where it is explained | Issue |
 | --- | --- | --- |
-| Database queries make no spans yet; until then, use the pool and repository metrics | [Observing your service's stack](Modules-observability-service-stack#postgresql) | [#225](https://github.com/exepex/stratum/issues/225) |
 | A caller that chooses its own trace IDs can force sampling | [Sampling](Modules-observability-traces#how-a-service-chooses) | [#162](https://github.com/exepex/stratum/issues/162) |
 | Allowed baggage entries go to every host called, third parties included, except a Stratum HTTP client's host with [`trace-headers: false`](Modules-http-client-observability#trace-headers) | [Baggage](Modules-observability-traces#baggage) | [#171](https://github.com/exepex/stratum/issues/171) |
 | JMS connection pools have no metrics, and TIBCO EMS is not tested | [Messages](Modules-observability-messages#not-covered-yet) | [#226](https://github.com/exepex/stratum/issues/226) |
