@@ -68,6 +68,7 @@
 - [Data: the database TLS check](Modules-data-tls-check)
 - [Data: the PostgreSQL login limit](Modules-data-login-limit)
 - [Data: query spans](Modules-data-query-spans)
+- [Data: named pools](Modules-data-named-pools)
 - [Cache: `stratum-starter-cache`](Modules-cache)
 - [Cache: when Redis is down](Modules-cache-redis-down)
 - [Cache: stored values](Modules-cache-values)
