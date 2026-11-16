@@ -96,7 +96,8 @@ Boot looks at:
 Based on the answers it decides which beans to create. These checks are called **conditions**. The
 most important one for you is `@ConditionalOnMissingBean`: it means "create this bean only if the
 application has not defined one already". Every bean Stratum creates has this condition, which is
-why you can always replace it with your own.
+why you can always replace it with your own. The one exception is the routing data source
+([ADR 0022](ADR-0022-routing-data-source-is-the-only-primary)).
 
 You can see every decision Spring Boot made by starting the application with `--debug`. See
 [Troubleshooting](Guides-troubleshooting#see-what-stratum-configured).

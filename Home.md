@@ -79,7 +79,7 @@ Each module page follows the same layout so you always know where to look:
 | OAuth2 client (the service's own tokens for the HTTP client) | [oauth2-client.md](Modules-oauth2-client) |
 | HTTP client | [http-client.md](Modules-http-client), [auth and mTLS](Modules-http-client-auth), [errors](Modules-http-client-errors), [mocked clients](Modules-http-client-mocks), [retries and the circuit breaker](Modules-http-client-resilience), [clients Stratum did not build](Modules-http-client-own-clients), [headers and interceptors](Modules-http-client-headers), [call log and meters](Modules-http-client-observability) |
 | Resilience | [resilience.md](Modules-resilience) |
-| Data (JPA, JDBC, connection pool, transactions) | [data-jpa.md](Modules-data-jpa), [jdbc.md](Modules-jdbc), [data.md](Modules-data) (the JDBC boundary every data starter shares), [statement time limits](Modules-data-statement-limits), [TLS check](Modules-data-tls-check), [PostgreSQL login limit](Modules-data-login-limit), [query spans](Modules-data-query-spans), [named pools](Modules-data-named-pools) |
+| Data (JPA, JDBC, connection pool, transactions) | [data-jpa.md](Modules-data-jpa), [jdbc.md](Modules-jdbc), [data.md](Modules-data) (the JDBC boundary every data starter shares), [statement time limits](Modules-data-statement-limits), [TLS check](Modules-data-tls-check), [PostgreSQL login limit](Modules-data-login-limit), [query spans](Modules-data-query-spans), [named pools](Modules-data-named-pools) and [repositories on a pool](Modules-data-named-pools#repositories-on-a-pool) |
 | Cache | [cache.md](Modules-cache) |
 | Cache when Redis is down | [cache-redis-down.md](Modules-cache-redis-down) |
 | Cache stored values | [cache-values.md](Modules-cache-values) |
@@ -133,6 +133,7 @@ Each module page follows the same layout so you always know where to look:
 | [ADR 0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application) | Replaces ADR 0003 decision 3: a parent per kind of application, such as `stratum-microservice-parent`, inherits `stratum-parent` and brings that kind's bundle, `stratum-test` and `spring-boot-starter-test`, so a new microservice writes only `<parent>`; `stratum-bom` stays the one BOM. |
 | [ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases) | What a minor and a patch release may change before 1.0, `main` on the next minor's `-SNAPSHOT`, fixes forward with a patch branch only for an urgent security fix, the owner tags and releases, and at most one planned release a month because of Maven Central's publishing limits. |
 | [ADR 0021: Publish to Maven Central only when the owner runs it](ADR-0021-publish-only-when-the-owner-runs-it) | Replaces ADR 0020's statement that each push to `main` deploys a snapshot: the Publish workflow runs only for a tag `v<version>` the owner creates, or when the owner runs it on `main` or a `release/*` branch. |
+| [ADR 0022: The routing data source is Stratum's only primary bean](ADR-0022-routing-data-source-is-the-only-primary) | Narrows ADR 0001 decision 2 for one bean: with repositories mapped to named pools, `stratumRoutingDataSource` is the one primary `DataSource`, and a service's own data source or primary `DataSource` stops startup with `SX-DATA-1007` instead of making Stratum back off. |
 
 ## Contributing
 

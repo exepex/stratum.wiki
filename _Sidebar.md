@@ -103,6 +103,7 @@
 - [ADR 0019: One parent per kind of application, which brings its bundle; one BOM](ADR-0019-one-parent-per-kind-of-application)
 - [ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
 - [ADR 0021: Publish to Maven Central only when the owner runs it](ADR-0021-publish-only-when-the-owner-runs-it)
+- [ADR 0022: The routing data source is Stratum's only primary bean](ADR-0022-routing-data-source-is-the-only-primary)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
