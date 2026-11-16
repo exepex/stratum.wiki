@@ -14,10 +14,10 @@ them in the repository's `docs/` folder, not in the wiki
 > the design target and may change in a later release. The `groupId` is `io.github.exepex.stratum`
 > ([ADR 0018](ADR-0018-group-id-io-github-exepex)).
 >
-> Examples use the latest released version, `0.1.0`. These pages describe Stratum's `main` branch, which
-> may hold changes made after 0.1.0: the [0.1.0 release notes](Releases-0.1.0) say what 0.1.0
+> Examples use the latest released version, `0.2.0`. These pages describe Stratum's `main` branch, which
+> may hold changes made after 0.2.0: the [0.2.0 release notes](Releases-0.2.0) say what 0.2.0
 > contains, and [Using a snapshot](Getting-started-installation#using-a-snapshot) shows how to try
-> the latest published snapshot of `main`, `0.2.0-SNAPSHOT`.
+> the latest published snapshot of `main`, `0.3.0-SNAPSHOT`.
 
 ## Where to start
 
@@ -105,7 +105,7 @@ Each module page follows the same layout so you always know where to look:
 | [Error and warning codes](Guides-error-codes) | What Stratum's codes look like, the internal and external error objects, using codes in your service, and every code with its fix. |
 | [Troubleshooting](Guides-troubleshooting) | Finding out what Stratum configured, and fixes for common problems. |
 | [FAQ](Guides-faq) | Short answers to common questions. |
-| [Release notes for 0.2.0](Releases-0.2.0) | Not released yet: the changes on `main` since 0.1.0, with the steps to migrate. |
+| [Release notes for 0.2.0](Releases-0.2.0) | What 0.2.0 changed since 0.1.0, with the steps to migrate. |
 | [Release notes for 0.1.0](Releases-0.1.0) | What Stratum's first release contains, the modules left out of it and its known gaps. |
 
 ## Architecture decisions

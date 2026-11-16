@@ -17,7 +17,7 @@ and a standard way to use them. It adds no new programming model on top of Sprin
 No. Add only what your service needs. A starter you do not add costs nothing.
 
 **Is Stratum ready to use?**
-In part. Version 0.1.0 is on Maven Central, and before 1.0 a minor release may still bring breaking changes ([Versioning and upgrades](Guides-upgrading#semantic-versioning)). Some modules are built (see the status line of each [module page](Home)), some are partly built and some are only planned; the documentation labels what is planned.
+In part. Version 0.2.0 is the latest on Maven Central, and before 1.0 a minor release may still bring breaking changes ([Versioning and upgrades](Guides-upgrading#semantic-versioning)). Some modules are built (see the status line of each [module page](Home)), some are partly built and some are only planned; the documentation labels what is planned.
 
 ## Configuration
 

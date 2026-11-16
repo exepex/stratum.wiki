@@ -34,8 +34,8 @@ own keys, so every value your service sets wins. The pool, transaction and error
 ```
 
 > [!NOTE]
-> This starter is on Maven Central, and in `stratum-bom`, from version 0.2.0, which is not released
-> yet; version 0.1.0 does not have it ([Release notes](Releases-0.2.0)).
+> This starter is on Maven Central, and in `stratum-bom`, from version 0.2.0; version 0.1.0 does not
+> have it ([Release notes](Releases-0.2.0)).
 
 The starter brings Spring Boot's `spring-boot-starter-data-jpa`: HikariCP, Hibernate and Spring
 Data JPA, and Stratum's `stratum-data`. It brings no migration tool: add `spring-boot-starter-flyway` or

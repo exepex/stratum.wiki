@@ -1,8 +1,9 @@
 <!-- generated from docs/releases/0.2.0.md -->
 # Release notes: Stratum 0.2.0
 
-**Not released yet.** These notes collect the changes made on `main` since
-[0.1.0](Releases-0.1.0), and are completed when 0.2.0 is tagged.
+**Released** on Maven Central on 2026-11-16, from the tag
+[`v0.2.0`](https://github.com/exepex/stratum/tree/v0.2.0). It holds the changes made on `main` since
+[0.1.0](Releases-0.1.0).
 
 [← Documentation home](Home) · [Versioning and upgrades](Guides-upgrading) ·
 [ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
@@ -255,6 +256,12 @@ can fail on code that passed with 0.1.0. A service that imports only `stratum-bo
 **Steps.** Fix what PMD reports. For `Stack`, use `Deque` with `ArrayDeque`. A service that needs
 time can set `<pmd.version>7.28.0</pmd.version>` in its own `<properties>`, which keeps PMD 7.28.0
 for its build until the code is fixed.
+
+## For snapshot users
+
+`main` now builds `0.3.0-SNAPSHOT`. `0.2.0-SNAPSHOT` no longer changes, and the snapshot repository
+deletes it after 90 days: move to the released `0.2.0`, or to `0.3.0-SNAPSHOT` to follow `main`
+([Using a snapshot](Getting-started-installation#using-a-snapshot)).
 
 ---
 _Copied from [docs/releases/0.2.0.md](https://github.com/exepex/stratum/blob/main/docs/releases/0.2.0.md); edit it there, not in the wiki._
