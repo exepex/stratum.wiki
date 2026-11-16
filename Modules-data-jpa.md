@@ -152,6 +152,10 @@ after Stratum's and wins. `stratum.data.query-timeout` is set in Java as in
 - Every `spring.jpa.*` property works and wins; the pool and transaction keys are in
   [Data → Customize](Modules-data#customize).
 - A bean named `stratumSchemaValidationDefault` replaces Stratum's schema default.
+- With a [mapping](Modules-data-named-pools#repositories-on-a-pool), a bean named
+  `stratumRepositoryPools`, `stratumRepositoryPoolAdvice` or `stratumRoutingCheck` replaces
+  Stratum's bean of that name. A bean named `stratumRoutingDataSource` stops startup instead
+  ([ADR 0022](ADR-0022-routing-data-source-is-the-only-primary)).
 - The beans of the JDBC boundary, such as `stratumJdbcBoundary`, are replaced as
   [Data → Customize](Modules-data#customize) shows.
 
