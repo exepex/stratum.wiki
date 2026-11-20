@@ -102,9 +102,11 @@ Each module page follows the same layout so you always know where to look:
 | [Log fields across threads](Guides-context-across-threads) | Which log fields follow a request to `@Async` methods, executors, event listeners, Reactor and virtual threads, and what your own threads need. |
 | [Linking work that runs later](Guides-linking-later-work) | When a job's trace and correlation ID should link to the API request that caused it, and how to link work a request saves for later. |
 | [Architecture](Guides-architecture) | How Stratum is built inside: repository layout, how defaults are applied, module rules. |
+| [What your caller learns](Guides-what-your-caller-learns) | The status and code a caller gets for each failure Stratum answers, whether it sends the request again, whether the work may be done, what jobs and listeners see, and timeouts in a chain of services. |
 | [Error and warning codes](Guides-error-codes) | What Stratum's codes look like, the internal and external error objects, using codes in your service, and every code with its fix. |
 | [Troubleshooting](Guides-troubleshooting) | Finding out what Stratum configured, and fixes for common problems. |
 | [FAQ](Guides-faq) | Short answers to common questions. |
+| [Release notes for 0.3.0](Releases-0.3.0) | Not released yet: the changes made on `main` since 0.2.0, with the steps to migrate. |
 | [Release notes for 0.2.0](Releases-0.2.0) | What 0.2.0 changed since 0.1.0, with the steps to migrate. |
 | [Release notes for 0.1.0](Releases-0.1.0) | What Stratum's first release contains, the modules left out of it and its known gaps. |
 
