@@ -62,6 +62,7 @@
 - [HTTP client: clients Stratum did not build](Modules-http-client-own-clients)
 - [HTTP client: headers and interceptors](Modules-http-client-headers)
 - [HTTP client: call log and meters](Modules-http-client-observability)
+- [HTTP client: streaming](Modules-http-client-streaming)
 - [Resilience: `stratum-starter-resilience`](Modules-resilience)
 - [Data: `stratum-starter-data-jpa`](Modules-data-jpa)
 - [Data: `stratum-starter-jdbc`](Modules-jdbc)
