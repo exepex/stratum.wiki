@@ -59,6 +59,7 @@
 - [HTTP client: errors](Modules-http-client-errors)
 - [HTTP client: mocked clients and `MockClient`](Modules-http-client-mocks)
 - [HTTP client: retries and the circuit breaker](Modules-http-client-resilience)
+- [HTTP client: operations](Modules-http-client-operations)
 - [HTTP client: clients Stratum did not build](Modules-http-client-own-clients)
 - [HTTP client: headers and interceptors](Modules-http-client-headers)
 - [HTTP client: call log and meters](Modules-http-client-observability)
@@ -93,10 +94,10 @@
 - [ADR 0026: One error format, and one backward-compatible switch, off by default](ADR-0026-error-format-and-backward-compatible-switch)
 - [ADR 0027: Every version in the root POM, and weekly dependency updates with Dependabot](ADR-0027-versions-and-dependency-updates)
 - [ADR 0028: Version numbers, releases, and publishing only when the owner runs it](ADR-0028-version-numbers-releases-and-publishing)
-- [ADR 0029: HTTP client starters on Spring HTTP interfaces, with one settings block per client](ADR-0029-http-client-starters-and-settings)
-- [ADR 0030: HTTP client auth, retries, circuit breaker and connections](ADR-0030-http-client-auth-resilience-and-connections)
 - [ADR 0031: HTTP client errors, body limits and streaming](ADR-0031-http-client-errors-and-body-limits)
 - [ADR 0032: The HTTP client's call log, meters and spans](ADR-0032-http-client-call-log-and-meters)
+- [ADR 0033: HTTP client starters on Spring HTTP interfaces, with one settings block per client](ADR-0033-http-client-starters-and-settings)
+- [ADR 0034: HTTP client auth, retries, circuit breaker and connections](ADR-0034-http-client-auth-resilience-and-connections)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)

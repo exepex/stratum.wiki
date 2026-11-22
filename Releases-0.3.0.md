@@ -178,5 +178,35 @@ stratum:
         ORD-0409: 409
 ```
 
+### Timeouts of one operation
+
+**What changed.** A method marked `@StratumOperation("<operation>")` can have its own `read-timeout` and
+`total-timeout`, under `stratum.http-client.clients.<name>.operations.<operation>.read-timeout` and
+`.total-timeout`. Each one the operation leaves unset is its client's, then the defaults'. The connect timeout, the
+pool, `max-wait`, the retries and the circuit breaker stay per client. See
+[HTTP client: operations](Modules-http-client-operations).
+
+**Who is affected.** Nothing changes for a service that sets neither key.
+
+**Steps.** None. To use it:
+
+```properties
+stratum.http-client.clients.reports.operations.monthly-report.read-timeout=20s
+stratum.http-client.clients.reports.operations.monthly-report.total-timeout=30s
+```
+
+or in `application.yml`:
+
+```yaml
+stratum:
+  http-client:
+    clients:
+      reports:
+        operations:
+          monthly-report:
+            read-timeout: 20s
+            total-timeout: 30s
+```
+
 ---
 _Copied from [docs/releases/0.3.0.md](https://github.com/exepex/stratum/blob/main/docs/releases/0.3.0.md); edit it there, not in the wiki._
