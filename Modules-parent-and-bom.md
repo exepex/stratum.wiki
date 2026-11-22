@@ -34,7 +34,7 @@ Spring Boot's versions always come from the parent, never from the BOM. A servic
 `stratum-parent` gets them from `spring-boot-starter-parent`; a service with a company parent gets
 them from that parent. This way a service never receives two Spring Boot versions, and Stratum can be
 used next to a company framework. The reasons are in
-[ADR 0001](ADR-0001-coexistence-with-company-frameworks), and how to set it up is in
+[ADR 0023](ADR-0023-stratum-next-to-a-company-framework), and how to set it up is in
 [Using Stratum with a company framework](Guides-company-framework).
 
 ## The BOM
@@ -67,8 +67,7 @@ Spring Boot version. With `stratum-parent` it is always the tested version. Unde
 parent, check that its version is in the [supported line](Guides-upgrading#compatibility)
 before you upgrade either one. When it is not, Stratum logs one `SX-CORE-1005` warning at startup
 and the service keeps running; it never stops the service
-([ADR 0007](ADR-0007-spring-boot-version-warning), which amends
-[ADR 0002](ADR-0002-no-startup-version-check)).
+([ADR 0023](ADR-0023-stratum-next-to-a-company-framework), decision 2).
 
 ### Overriding one managed version
 
@@ -124,7 +123,7 @@ On top of Spring Boot's parent and the BOM, `stratum-parent` sets the following.
 the build info and packaging rows, and the one SpotBugs pattern that services skip, comes from
 `stratum-build-parent`, its own parent, which Stratum's libraries and starters also inherit, through
 `stratum-library-parent`. Every version comes from `stratum`, the parent of `stratum-build-parent`,
-which is the one place Stratum sets versions ([ADR 0005](ADR-0005-versions-in-the-root-pom)).
+which is the one place Stratum sets versions ([ADR 0027](ADR-0027-versions-and-dependency-updates)).
 
 | Area | Setting |
 | --- | --- |
@@ -252,7 +251,7 @@ Your own `excludeFilterFile` does not change this setting: Stratum's `omitVisito
 ## The microservice parent
 
 `stratum-microservice-parent` is the parent for a REST microservice
-([ADR 0019](ADR-0019-one-parent-per-kind-of-application)). It inherits `stratum-parent`, so a
+([ADR 0024](ADR-0024-bundles-parents-and-module-switches)). It inherits `stratum-parent`, so a
 service on it gets every setting above, and it adds three dependencies, nothing else:
 
 | Dependency | Scope |

@@ -6,7 +6,7 @@
 [0.1.0](Releases-0.1.0).
 
 [← Documentation home](Home) · [Versioning and upgrades](Guides-upgrading) ·
-[ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
+[ADR 0028: Version numbers, releases, and publishing only when the owner runs it](ADR-0028-version-numbers-releases-and-publishing)
 
 ## Breaking changes
 
@@ -92,7 +92,7 @@ or `@ResponseTimeout(0)` on its controller method.
 
 **What changed.** With a data starter, Stratum names Spring Boot's HikariCP pool `main` when the
 service gave it no name, in both modes, since metrics are internal
-([ADR 0010](ADR-0010-modules-on-when-present-and-one-compatibility-switch)). HikariCP's
+([ADR 0026](ADR-0026-error-format-and-backward-compatible-switch)). HikariCP's
 metrics then tag the pool with that name:
 
 | Where | Without a data starter | With a data starter |
@@ -205,7 +205,7 @@ manager factory. A transaction stays on the pool of its first repository call; a
 pool fails with `SX-DATA-1008`. A mapping that breaks a rule stops startup with `SX-DATA-1007`, and
 open-in-view in a servlet application with `SX-DATA-1009`. With a mapping, a plain `DataSource` is
 the routing data source `stratumRoutingDataSource`, the one primary `DataSource`
-([ADR 0022](ADR-0022-routing-data-source-is-the-only-primary)). See
+([ADR 0023](ADR-0023-stratum-next-to-a-company-framework)). See
 [Repositories on a pool](Modules-data-named-pools#repositories-on-a-pool).
 
 **Who is affected.** Services that map repositories. Nothing changes for a service that maps none.

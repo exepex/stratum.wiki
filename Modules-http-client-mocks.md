@@ -4,8 +4,7 @@
 How a Stratum client answers without calling its service: from files in a demo, or from a test's script. Part of the
 [HTTP client](Modules-http-client) page, which lists every key.
 
-[← HTTP client](Modules-http-client) · Design: [ADR 0011](ADR-0011-http-client-starters), decision 10, and
-[ADR 0012](ADR-0012-http-client-changes-found-while-building), decision 2
+[← HTTP client](Modules-http-client) · Design: [ADR 0029](ADR-0029-http-client-starters-and-settings), decision 4
 
 ## Turn a client's mock on
 

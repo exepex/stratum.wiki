@@ -8,8 +8,7 @@ connection pool is. Every call also carries the correlation ID, unless the clien
 ([Trace headers](#trace-headers)).
 
 [← HTTP client](Modules-http-client) · [← Documentation home](Home) · Property prefix: `stratum.http-client` ·
-Design: [ADR 0016](ADR-0016-http-client-call-log-and-meters), [ADR 0011](ADR-0011-http-client-starters),
-decision 8
+Design: [ADR 0032](ADR-0032-http-client-call-log-and-meters)
 
 ## What every call gets
 

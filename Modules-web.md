@@ -12,7 +12,7 @@ in the READMEs of [`stratum-starter-webmvc`](stratum-starter-webmvc) and
 [Database failures](Modules-web-database-errors), and the rest on this page.
 
 [← Documentation home](Home) · Property prefix: `stratum.web` · Decision record:
-[ADR 0006](ADR-0006-separate-mvc-and-webflux-starters)
+[ADR 0025](ADR-0025-web-starters-for-mvc-and-webflux)
 
 ## What it does
 

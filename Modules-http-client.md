@@ -8,12 +8,9 @@ its calls, with retries, a time limit for the whole call, a circuit breaker, its
 one log line per failed call, its meters and its trace headers ([call log and meters](Modules-http-client-observability)).
 
 [← Documentation home](Home) · Property prefix: `stratum.http-client` ·
-Design: [ADR 0011](ADR-0011-http-client-starters), [ADR 0012](ADR-0012-http-client-changes-found-while-building),
-[ADR 0013](ADR-0013-http-client-retry-and-circuit-breaker-keys),
-[ADR 0014](ADR-0014-http-client-beans-that-retry),
-[ADR 0015](ADR-0015-http-client-interceptor-body-limit),
-[ADR 0016](ADR-0016-http-client-call-log-and-meters),
-[ADR 0017](ADR-0017-http-client-response-body-limit)
+Design: [ADR 0029](ADR-0029-http-client-starters-and-settings), [ADR 0030](ADR-0030-http-client-auth-resilience-and-connections),
+[ADR 0031](ADR-0031-http-client-errors-and-body-limits),
+[ADR 0032](ADR-0032-http-client-call-log-and-meters)
 
 ## What it does
 
@@ -189,7 +186,7 @@ rules of `retry` and `circuit-breaker` are listed on
 Spring Boot's own settings of an HTTP service group, `spring.http.serviceclient.<name>.*`, do not apply to a Stratum
 client: Stratum builds its client. Setting one for a Stratum client's name stops startup with `SX-HTTPC-1001`, naming
 the Stratum key to use instead. This is the one exception to Stratum's rule of using Spring Boot's keys where they
-exist ([ADR 0011](ADR-0011-http-client-starters), decision 2).
+exist ([ADR 0029](ADR-0029-http-client-starters-and-settings), decision 2).
 
 Spring Boot's global `spring.http.clients.connect-timeout`, `spring.http.clients.read-timeout` and
 `spring.http.clients.redirects` apply only to the RestClients Stratum did not build. A Stratum client takes its
@@ -478,7 +475,7 @@ the startup errors are on [HTTP client: errors](Modules-http-client-errors).
 
 ## Planned
 
-These parts of [ADR 0011](ADR-0011-http-client-starters) are not built yet, and none of their keys is read:
+These parts of [ADR 0029](ADR-0029-http-client-starters-and-settings) are not built yet, and none of their keys is read:
 
 - `urls` ([#308](https://github.com/exepex/stratum/issues/308));
 - the retry and circuit breaker of a client with its own engine

@@ -7,9 +7,7 @@ observability and HTTP client starters are partly built, as their pages say. The
 their Spring web stack, Spring MVC or WebFlux, so a bundle starts a web server. The security,
 resilience, data-jpa and jdbc starters join no bundle until they are built.
 
-[← Documentation home](Home) · Decision records: [ADR 0003](ADR-0003-bundle-starters-and-module-switches),
-[ADR 0010](ADR-0010-modules-on-when-present-and-one-compatibility-switch),
-[ADR 0019](ADR-0019-one-parent-per-kind-of-application)
+[← Documentation home](Home) · Decision record: [ADR 0024](ADR-0024-bundles-parents-and-module-switches)
 
 ## What a bundle is
 

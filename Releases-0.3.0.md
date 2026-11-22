@@ -5,7 +5,7 @@
 when 0.3.0 is tagged.
 
 [← Documentation home](Home) · [Versioning and upgrades](Guides-upgrading) ·
-[ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
+[ADR 0028: Version numbers, releases, and publishing only when the owner runs it](ADR-0028-version-numbers-releases-and-publishing)
 
 ## Breaking changes
 

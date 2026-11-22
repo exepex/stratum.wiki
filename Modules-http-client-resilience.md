@@ -6,8 +6,8 @@ for a while. Each client sets these in two groups, `retry` and `circuit-breaker`
 or under one client. Part of the [HTTP client](Modules-http-client) page, whose property table lists every key with its
 type and default.
 
-[← HTTP client](Modules-http-client) · Design: [ADR 0011](ADR-0011-http-client-starters), decision 4, and
-[ADR 0013](ADR-0013-http-client-retry-and-circuit-breaker-keys)
+[← HTTP client](Modules-http-client) · Design: [ADR 0030](ADR-0030-http-client-auth-resilience-and-connections), decision 2, and
+[ADR 0029](ADR-0029-http-client-starters-and-settings), decision 2.4
 
 ## With nothing set
 

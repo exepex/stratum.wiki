@@ -5,7 +5,7 @@
 [`v0.1.0`](https://github.com/exepex/stratum/tree/v0.1.0). It is Stratum's first release.
 
 [← Documentation home](Home) · [Versioning and upgrades](Guides-upgrading) ·
-[ADR 0020: Version numbers and releases](ADR-0020-version-numbers-and-releases)
+[ADR 0028: Version numbers, releases, and publishing only when the owner runs it](ADR-0028-version-numbers-releases-and-publishing)
 
 These notes describe the tag. Pages on `main` may describe changes made after it; those changes come in 0.2.0.
 

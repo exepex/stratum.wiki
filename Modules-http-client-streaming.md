@@ -4,7 +4,7 @@
 How a call of a `@StratumClient` interface streams a large download or upload instead of holding it in memory. Part
 of the [HTTP client](Modules-http-client) page.
 
-[← HTTP client](Modules-http-client) · Design: [ADR 0011](ADR-0011-http-client-starters), decision 7
+[← HTTP client](Modules-http-client) · Design: [ADR 0031](ADR-0031-http-client-errors-and-body-limits), decision 7
 
 ## Downloads and uploads
 

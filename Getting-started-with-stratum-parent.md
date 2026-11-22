@@ -36,7 +36,7 @@ root POM. So your service gets everything Spring Boot's parent gives, plus:
 
 The full list, with every setting, is in [Parent POM and BOM](Modules-parent-and-bom#the-parent-pom).
 Why there is one parent per kind of application is in
-[ADR 0019](ADR-0019-one-parent-per-kind-of-application).
+[ADR 0024](ADR-0024-bundles-parents-and-module-switches).
 
 ## Before you start
 

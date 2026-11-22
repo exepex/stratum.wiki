@@ -114,7 +114,7 @@ Four rules shape every module:
 2. **Opt-in.** You add only the starters you need. A service that never calls another service does
    not carry an HTTP client.
 3. **Never locked in.** Every bean Stratum creates steps aside when you define your own, except the
-   routing data source of [repositories on a pool](ADR-0022-routing-data-source-is-the-only-primary),
+   routing data source of [repositories on a pool](ADR-0023-stratum-next-to-a-company-framework),
    and every default is a property you can change. See [Overriding defaults](Configuration-overriding-defaults).
 4. **Plain Spring underneath.** Anything you know about Spring Boot still applies. Stratum builds on
    Spring's own extension points and adds no proprietary programming model.
@@ -231,7 +231,7 @@ One dependency per kind of application; each lists only the single starters that
 [Bundle starters](Modules-bundles).
 
 `stratum-microservice-parent` brings the microservice bundle, so a service on it does not declare it
-([ADR 0019](ADR-0019-one-parent-per-kind-of-application)).
+([ADR 0024](ADR-0024-bundles-parents-and-module-switches)).
 
 A bundle lists only single starters that have code. The security, resilience, data-jpa and
 jdbc starters join no bundle until they are built. The microservice bundle's cache starter caches
@@ -359,7 +359,7 @@ In setups B and C three rules keep the two frameworks from conflicting:
   or excludes that starter.
 
 Step-by-step setup and configuration: [Using Stratum with a company framework](Guides-company-framework).
-The decision behind it: [ADR 0001](ADR-0001-coexistence-with-company-frameworks).
+The decision behind it: [ADR 0023](ADR-0023-stratum-next-to-a-company-framework).
 
 ## Testing your service
 

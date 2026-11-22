@@ -4,7 +4,7 @@
 How a Stratum client proves who it is to the service it calls: an API key, a bearer token, Basic credentials, the
 service's own token, the caller's token, or a client certificate (mutual TLS). Part of the [HTTP client](Modules-http-client) page, which lists every key.
 
-[← HTTP client](Modules-http-client) · Design: [ADR 0011](ADR-0011-http-client-starters), decision 3
+[← HTTP client](Modules-http-client) · Design: [ADR 0030](ADR-0030-http-client-auth-resilience-and-connections), decision 1
 
 ## Choose a kind
 
