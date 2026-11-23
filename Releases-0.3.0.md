@@ -242,5 +242,17 @@ carries them.
 
 **Steps.** None. To mask a secret under a generic name, add the name to `stratum.logging.redaction.extra-keys`.
 
+### The client IP behind a proxy that adds a port
+
+**What changed.** An `X-Forwarded-For` entry with a port, such as `203.0.113.7:51234` or `[2001:db8::1]:443`, as
+Azure Application Gateway writes it by default, gives the client IP without the port, on both web starters. It was
+not read, so the client IP was the proxy's address, or, on Spring MVC with `server.forward-headers-strategy=native`,
+missing. See [Web: the client IP](Modules-web#the-client-ip).
+
+**Who is affected.** Services on `stratum-starter-webmvc` or `stratum-starter-webflux` behind a proxy that adds a
+port. Nothing changes for an entry without one.
+
+**Steps.** None.
+
 ---
 _Copied from [docs/releases/0.3.0.md](https://github.com/exepex/stratum/blob/main/docs/releases/0.3.0.md); edit it there, not in the wiki._
