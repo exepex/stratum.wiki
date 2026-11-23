@@ -227,5 +227,20 @@ stratum:
             total-timeout: 30s
 ```
 
+### Cloud signatures and keys are masked by name
+
+**What changed.** The logging starter's redaction masks, in full, the values under the cloud names `sig` and
+`signature` (Azure's SAS `sig`, AWS's `X-Amz-Signature`), `subscription key` (Azure API Management's
+`subscription-key` and `Ocp-Apim-Subscription-Key`) and `account key` (Azure Storage's `AccountKey`), as a field, in
+text such as `AccountKey=…;` or `Ocp-Apim-Subscription-Key: …`, in the `url` of the HTTP client's call log and in the
+query of an outgoing call's span. They were written as sent. A name of yours made of the same words, such as
+`signatureAlgorithm` or `accountKey`, is masked too. Generic names such as `key` and `code` are still not masked. See
+[Logging → Redaction](stratum-starter-logging#redaction).
+
+**Who is affected.** Services on `stratum-starter-logging` that log values under these names, or call a URL that
+carries them.
+
+**Steps.** None. To mask a secret under a generic name, add the name to `stratum.logging.redaction.extra-keys`.
+
 ---
 _Copied from [docs/releases/0.3.0.md](https://github.com/exepex/stratum/blob/main/docs/releases/0.3.0.md); edit it there, not in the wiki._
