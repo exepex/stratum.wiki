@@ -62,7 +62,7 @@ reactive code. See [Web](Modules-web).
 ## Versions
 
 **Which Spring Boot version does Stratum use?**
-Stratum 0.1 targets Spring Boot 4.1.2 and Java 25. See
+Stratum 0.3 targets Spring Boot 4.2.0 and Java 25. See
 [Versioning and upgrades](Guides-upgrading#compatibility).
 
 **Can I use a newer Spring Boot than Stratum's?**
