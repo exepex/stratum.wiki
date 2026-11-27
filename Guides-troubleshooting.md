@@ -90,7 +90,8 @@ service:
 | --- | --- |
 | Requests return `401` or `403` | [Security → Troubleshooting](Modules-security#troubleshooting) |
 | Calls to another service time out | [HTTP client → Troubleshooting](Modules-http-client#troubleshooting) |
-| `CallNotPermittedException` | [Resilience → Troubleshooting](Modules-resilience#troubleshooting) |
+| `SX-HTTPC-0003`: another service's circuit breaker is open | [HTTP client: the circuit breaker](Modules-http-client-resilience#the-circuit-breaker-group) |
+| `503` with `SX-RESILIENCE-0001`: your own route refused requests | [Resilience → Troubleshooting](Modules-resilience#troubleshooting) |
 | No trace IDs in logs, or traces broken between services | [Observability → Troubleshooting](stratum-starter-observability#troubleshooting) |
 | Connection pool exhausted | [Data → Troubleshooting](Modules-data#troubleshooting) |
 | A statement cancelled with `SX-DATA-1003` | [Data → Statement time limits](Modules-data-statement-limits) |

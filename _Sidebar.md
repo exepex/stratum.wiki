@@ -98,6 +98,7 @@
 - [ADR 0032: The HTTP client's call log, meters and spans](ADR-0032-http-client-call-log-and-meters)
 - [ADR 0033: HTTP client starters on Spring HTTP interfaces, with one settings block per client](ADR-0033-http-client-starters-and-settings)
 - [ADR 0034: HTTP client auth, retries, circuit breaker and connections](ADR-0034-http-client-auth-resilience-and-connections)
+- [ADR 0035: Incoming resilience: per-route concurrency limits on Spring MVC](ADR-0035-incoming-resilience-per-route-concurrency-limits)
 
 **Audit reports**
 - [Logging starter review](Logging-starter-review)
