@@ -156,7 +156,10 @@ stratum-starter-http-client/
 - Auto-configurations are registered in the `AutoConfiguration.imports` file (never by component
   scanning), with explicit ordering against Spring Boot's own. They sort after auto-configurations
   that declare no order, so a company framework's beans are created first and Stratum's back off
-  (see [ADR 0023](ADR-0023-stratum-next-to-a-company-framework)).
+  (see [ADR 0023](ADR-0023-stratum-next-to-a-company-framework)). The web starters' error
+  auto-configurations, ordered before Spring Boot's, are the exception: there both beans exist, the
+  company's is injected, and a WebFlux error handler answers by its order
+  ([Rule 2](Guides-company-framework#rule-2-the-companys-bean-wins)).
 
 ## What happens at startup
 
